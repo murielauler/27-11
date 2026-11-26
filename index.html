@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Workshop · 27/11</title>
+<meta name="description" content="Prompts e arquivos dos exercícios do workshop de Claude.">
+<style>
+:root {
+  --ink: #30251F;
+  --text: #3a2e27;
+  --muted: #755B4A;
+  --faint: #a8968a;
+  --accent: #EF701A;
+  --accent-ink: #c85a0f;
+  --accent-soft: #fde9da;
+  --accent-line: #f4c9a6;
+  --paper: #FFF9F1;
+  --white: #ffffff;
+  --line: #ece2d8;
+  --code-bg: #2b211c;
+  --code-fg: #f7ede4;
+  --topbar-h: 3.4rem;
+  --sidebar-w: 17rem;
+}
+* { box-sizing: border-box; }
+html { font-size: clamp(15px, min(1vw, 1.75vh), 22px); }
+body {
+  margin: 0; background: var(--paper); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
+p { margin: 0; }
+button { font: inherit; }
+
+/* ---------- topo ---------- */
+.topbar { position: sticky; top: 0; z-index: 60; height: var(--topbar-h); display: flex; align-items: center; gap: 1rem; padding: 0 1.4rem; background: var(--ink); color: #fff; }
+.topbar .brand { display: flex; align-items: baseline; gap: .7rem; font-size: .95rem; font-weight: 700; white-space: nowrap; }
+.topbar .brand small { color: #e2c8b2; font-weight: 500; }
+.menu-toggle { display: none; border: 1px solid rgb(255 255 255 / 30%); border-radius: .5rem; background: transparent; color: #fff; padding: .3rem .7rem; font-size: .9rem; cursor: pointer; }
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: calc(100vh - var(--topbar-h)); }
+.sidebar { position: sticky; top: var(--topbar-h); align-self: start; height: calc(100vh - var(--topbar-h)); overflow-y: auto; border-right: 1px solid var(--line); background: #fff; padding: 1.4rem 1rem 2rem; }
+.sidebar .group { margin: 1.1rem .7rem .4rem; font-size: .72rem; font-weight: 800; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
+.sidebar .group:first-child { margin-top: .2rem; }
+.sidebar nav a { display: grid; grid-template-columns: 1.8rem 1fr; align-items: center; gap: .4rem; padding: .5rem .7rem; border-radius: .55rem; color: var(--muted); text-decoration: none; font-size: .95rem; border-left: 3px solid transparent; }
+.sidebar nav a .n { font-size: .8rem; font-weight: 800; color: var(--faint); }
+.sidebar nav a:hover { background: var(--paper); color: var(--ink); }
+.sidebar nav a.is-active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; border-left-color: var(--accent); }
+.sidebar nav a.is-active .n { color: var(--accent); }
+.side-links { margin: 1.4rem .4rem 0; display: grid; gap: .5rem; }
+.side-links a { display: flex; align-items: center; gap: .5rem; padding: .55rem .75rem; border-radius: .55rem; border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent-ink); font-size: .85rem; font-weight: 700; text-decoration: none; }
+.side-links a:hover { background: #fbdcc4; }
+.side-links a small { margin-left: auto; font-weight: 500; color: var(--muted); }
+.side-box { margin: 1.1rem .4rem 0; padding: .7rem .85rem; border-radius: .7rem; background: var(--paper); border: 1px solid var(--line); font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.side-box strong { color: var(--ink); }
+
+main { min-width: 0; }
+.content { max-width: 54rem; margin: 0 auto; padding: 2.4rem 3rem 5rem; }
+
+/* ---------- etapas ---------- */
+.step { display: none; }
+.step.active { display: block; }
+.step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+.kicker { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.tag { display: inline-flex; align-items: center; border-radius: 999px; padding: .15rem .6rem; font-size: .75rem; font-weight: 700; background: var(--accent-soft); color: var(--accent-ink); }
+h1 { font-size: 1.9rem; letter-spacing: -.015em; }
+.step h2 { font-size: 1.55rem; letter-spacing: -.01em; }
+.lead { margin-top: .6rem; color: var(--muted); font-size: 1.08rem; max-width: 44rem; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.6rem; }
+.cards a { display: block; border: 1px solid var(--line); border-radius: .9rem; background: #fff; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.cards a:hover { border-color: var(--accent); transform: translateY(-1px); }
+.cards .part { font-size: .78rem; font-weight: 800; letter-spacing: .1em; color: var(--accent); }
+.cards h4 { margin: .3rem 0 .35rem; font-size: 1.05rem; color: var(--ink); }
+.cards p { color: var(--muted); font-size: .9rem; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.3rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: .6rem; padding: .65rem 1rem; font-size: .95rem; font-weight: 700; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-ink); }
+.btn.ghost { background: #fff; border-color: var(--accent-line); color: var(--accent-ink); }
+.btn.ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+.btn small { font-weight: 500; opacity: .75; }
+
+.prompt { margin-top: 1.4rem; border-radius: .8rem; overflow: hidden; background: var(--code-bg); color: var(--code-fg); }
+.prompt-head { display: flex; align-items: center; gap: .8rem; padding: .75rem 1.1rem; border-bottom: 1px solid rgb(255 255 255 / 12%); }
+.prompt-head .label { font-size: .75rem; font-weight: 800; letter-spacing: .12em; color: #f6a466; text-transform: uppercase; }
+.copy { margin-left: auto; border: 1px solid rgb(255 255 255 / 30%); border-radius: 999px; background: rgb(255 255 255 / 8%); color: #fff; padding: .4rem 1rem; font-size: .9rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.copy:hover { background: rgb(255 255 255 / 16%); }
+.copy.ok { border-color: #f6a466; color: #ffd2ad; }
+.prompt pre { margin: 0; padding: 1.05rem 1.2rem 1.2rem; font-family: inherit; font-size: 1rem; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+
+.depois { margin-top: 1rem; border-left: 4px solid var(--accent); background: #fdf1e6; color: var(--text); border-radius: 0 .6rem .6rem 0; padding: .75rem 1rem; }
+.bloco { margin-top: 1.4rem; border: 1px solid var(--line); border-radius: .8rem; background: #fff; padding: 1rem 1.2rem; }
+.bloco h3 { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: .6rem; }
+ul.perguntas { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+ul.perguntas li { position: relative; padding-left: 1.3rem; }
+ul.perguntas li::before { content: "•"; position: absolute; left: .35rem; color: var(--accent); font-weight: 800; }
+
+.step-foot { display: flex; align-items: center; gap: .8rem; margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px dashed var(--line); }
+.pn { margin-left: auto; display: flex; gap: .6rem; }
+.pn a { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .85rem; border-radius: .55rem; border: 1px solid var(--line); background: #fff; font-size: .92rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+.pn a:hover { border-color: var(--accent); color: var(--accent); }
+.pn a.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pn a.next:hover { background: var(--accent-ink); }
+.page-foot { margin-top: 2.6rem; font-size: .85rem; color: var(--faint); }
+
+ol.passos { margin: 1.3rem 0 0; padding: 0; list-style: none; counter-reset: ps; display: grid; gap: .6rem; }
+ol.passos li { position: relative; padding-left: 2.2rem; counter-increment: ps; }
+ol.passos li::before { content: counter(ps); position: absolute; left: 0; top: .05rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: .4rem; background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 800; }
+details.docs { margin-top: .8rem; }
+details.docs summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+.dl-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.dl-row a { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: .3rem .75rem; font-size: .85rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+.dl-row a:hover { border-color: var(--accent); color: var(--accent); }
+.prompt-head strong { font-size: .92rem; color: #fff; font-weight: 600; }
+
+.escolha { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.3rem; }
+.opc { text-align: left; display: grid; gap: .2rem; padding: .9rem 1.1rem; border: 1.5px solid var(--line); border-radius: .8rem; background: #fff; color: var(--text); cursor: pointer; transition: border-color .15s, background .15s; }
+.opc:hover { border-color: var(--accent-line); }
+.opc.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.opc .part { font-size: .72rem; font-weight: 800; letter-spacing: .1em; color: var(--accent); }
+.opc strong { font-size: 1.02rem; color: var(--ink); }
+.opc span:last-child { font-size: .88rem; color: var(--muted); }
+@media (max-width: 860px) { .escolha { grid-template-columns: 1fr; } }
+
+.overlay { display: none; }
+
+@media (max-width: 860px) {
+  html { font-size: 16px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .menu-toggle { display: inline-flex; }
+  .topbar { padding: 0 1rem; }
+  .topbar .brand small { display: none; }
+  .sidebar { position: fixed; top: var(--topbar-h); left: 0; bottom: 0; width: min(320px, 86vw); transform: translateX(-104%); transition: transform 180ms ease; z-index: 70; box-shadow: 0 10px 40px rgb(0 0 0 / 20%); }
+  body.nav-open .sidebar { transform: none; }
+  body.nav-open .overlay { display: block; position: fixed; inset: var(--topbar-h) 0 0 0; background: rgb(48 37 31 / 35%); z-index: 65; }
+  .content { padding: 1.5rem 1rem 3.5rem; }
+  .cards { grid-template-columns: 1fr; }
+  h1 { font-size: 1.6rem; }
+  .step h2 { font-size: 1.35rem; }
+  .btn-row .btn { width: 100%; justify-content: center; }
+  .step-foot { flex-wrap: wrap; }
+  .pn { margin-left: 0; width: 100%; }
+  .pn a { flex: 1; justify-content: center; }
+}
+.tag-pago { display:inline-block; margin-left:.6rem; padding:.15rem .6rem; border-radius:999px; background:var(--ink); color:#fff; font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+  <div class="brand">Claude Workshop <small>27/11</small></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Menu">
+    <nav>
+      <p class="group">Começo</p>
+      <a href="#inicio"><span class="n">—</span><span>Materiais do dia</span></a>
+      <p class="group">Exercícios</p>
+      <a href="#ex1"><span class="n">01</span><span>Ensine quem você é</span></a>
+      <a href="#ex2"><span class="n">02</span><span>Para onde foi o dinheiro</span></a>
+      <a href="#ex3"><span class="n">03</span><span>O painel dos gastos</span></a>
+      <a href="#ex4"><span class="n">04</span><span>A skill do painel</span></a>
+      <a href="#ex5"><span class="n">05</span><span>Fotos e pastas</span></a>
+      <a href="#ex6"><span class="n">06</span><span>A sua assistente</span></a>
+      <a href="#casa"><span class="n">—</span><span>Para casa: Instagram</span></a>
+    </nav>
+    <div class="side-box"><strong>Dados fictícios.</strong> As faturas e os documentos dos exercícios são inventados. Cuidado com dados sensíveis ao usar os seus.</div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main>
+    <div class="content">
+
+      <section class="step" id="inicio">
+        <div class="step-meta"><span class="kicker">Materiais do workshop</span></div>
+        <h1>Claude Workshop · 27/11</h1>
+        <p class="lead">Os prompts e os arquivos dos exercícios. Escolha o exercício no menu, clique em <strong>Copiar</strong> e cole no Claude.</p>
+        <div class="cards">
+          <a href="#ex1"><span class="part">EXERCÍCIO 01</span><h4>Ensine quem você é</h4><p>4 perguntas e o Claude escreve as suas instruções.</p></a>
+          <a href="#ex2"><span class="part">EXERCÍCIO 02</span><h4>Para onde foi o dinheiro</h4><p>A fatura do cartão, explicada.</p></a>
+          <a href="#ex3"><span class="part">EXERCÍCIO 03</span><h4>O painel dos gastos</h4><p>A análise vira uma tela bonita.</p></a>
+          <a href="#ex4"><span class="part">EXERCÍCIO 04</span><h4>A skill do painel</h4><p>Todo mês, o painel se atualiza.</p></a>
+          <a href="#ex5"><span class="part">EXERCÍCIO 05</span><h4>Fotos e pastas</h4><p>O Claude organiza fotos e documentos.</p></a>
+          <a href="#ex6"><span class="part">EXERCÍCIO 06</span><h4>A sua assistente</h4><p>E-mail e agenda em um lugar só.</p></a>
+          <a href="#casa"><span class="part">PARA CASA</span><h4>Para casa: Instagram</h4><p>Passo a passo, opcional.</p></a>
+        </div>
+        <footer class="step-foot">
+          <nav class="pn"><a class="next" href="#ex1">Começar →</a></nav>
+        </footer>
+      </section>
+
+      <section class="step" id="ex1">
+        <div class="step-meta"><span class="kicker">Exercício 01</span></div>
+        <h2>Ensine ao Claude quem você é</h2>
+        <p class="lead">O Claude ainda não te conhece. Em 4 perguntas, ele escreve as instruções que vão valer em todas as conversas.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
+<pre>Quero configurar as minhas Instruções para o Claude. Elas valem em todas as conversas.
+
+Me faça 4 perguntas, uma por vez, e espere a minha resposta antes da próxima:
+1. Como é a sua rotina? Com quem você mora e o que ocupa os seus dias (trabalho, casa, filhos, estudos)?
+2. Para que você mais quer usar o Claude? Por exemplo: organizar as contas, planejar a semana, escrever mensagens, estudar, cozinhar ou viajar.
+3. Como você gosta das respostas? Curtas ou detalhadas, em lista ou em texto, mais formais ou como uma amiga?
+4. O que te incomoda numa resposta de IA?
+
+Regras:
+- Não peça documentos, senhas, endereço, dados de saúde nem dados dos meus filhos.
+- Se uma resposta minha vier curta, siga em frente sem insistir.
+
+No fim, escreva o texto pronto para eu colar, com até 1.000 caracteres, em quatro partes:
+Quem sou | Para que uso o Claude | Como quero as respostas | O que evitar.</pre>
+        </div>
+        <p class="depois">Cole o texto em Configurações › Seu Claude › Instruções. Em algumas contas, o caminho é Configurações › Conta.</p>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#inicio">← Início</a><a class="next" href="#ex2">Para onde foi o dinheiro →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="ex2">
+        <div class="step-meta"><span class="kicker">Exercício 02</span></div>
+        <h2>Para onde foi o meu dinheiro?</h2>
+        <p class="lead">Uma fatura de cartão fictícia, igual para todas. Assim dá para comparar as respostas. Depois, repita com a sua.</p>
+        <ol class="passos">
+          <li>Baixe a fatura de outubro.</li>
+          <li>Abra um chat novo no Claude e anexe a fatura.</li>
+          <li>Cole o prompt.</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn primary" href="arquivos/fatura-outubro-2026.pdf" download="Fatura outubro 2026 - Banco Aurora.pdf">⬇ Baixar a fatura de outubro <small>(.pdf)</small></a>
+          <a class="btn ghost" href="arquivos/fatura-outubro-2026.csv" download="Fatura outubro 2026 - Banco Aurora.csv">⬇ A mesma fatura em planilha <small>(.csv)</small></a>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
+<pre>Anexei a fatura do meu cartão de crédito. Me ajude a entender para onde foi o meu dinheiro:
+
+1. Qual é o total da fatura e quantos lançamentos ela tem?
+2. Agrupe os gastos em categorias. Mostre o total e o percentual de cada uma, da maior para a menor.
+3. Liste as assinaturas, contando cada serviço uma vez, e quanto elas somam por mês e por ano.
+4. Aponte o que parece estranho: cobrança repetida, renovação automática, seguro ou tarifa que eu posso não ter pedido.
+5. Liste as compras parceladas e quanto ainda falta pagar depois desta fatura.
+
+Calcule com código, não de cabeça, e confira se a soma das categorias bate com o total.
+Não invente nenhum lançamento.
+No fim, me diga em 3 linhas o que eu deveria resolver primeiro.</pre>
+        </div>
+        <p class="depois">Confira um número na fatura. Depois, faça de novo com a sua própria fatura, em outro chat.</p>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex1">← Ensine quem você é</a><a class="next" href="#ex3">O painel dos gastos →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="ex3">
+        <div class="step-meta"><span class="kicker">Exercício 03</span></div>
+        <h2>O painel dos gastos</h2>
+        <p class="lead">A análise vira uma tela para você acompanhar. O modelo garante que o painel saia bonito e sempre igual. Ele vem com um mês de exemplo.</p>
+        <ol class="passos">
+          <li>Baixe o modelo do painel.</li>
+          <li>No mesmo chat da fatura, anexe o modelo.</li>
+          <li>Cole o prompt.</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn primary" href="arquivos/modelo-do-painel-de-gastos.html" download="Modelo do painel de gastos.html">⬇ Baixar o modelo do painel <small>(.html)</small></a>
+          <a class="btn ghost" href="arquivos/modelo-do-painel-de-gastos.html" target="_blank" rel="noopener">Ver o modelo com o exemplo ↗</a>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
+<pre>Anexei o arquivo "Modelo do painel de gastos.html". Transforme a análise da fatura em um painel, em um artefato em HTML:
+
+- copie o modelo inteiro e mantenha o visual e a estrutura;
+- troque só o bloco DADOS, no começo do script, pelos números desta fatura;
+- o modelo vem com um mês de exemplo: apague o exemplo inteiro, inclusive em HISTORICO, e deixe só o mês desta fatura;
+- na lista de assinaturas, cada serviço entra uma vez. Cobrança repetida vai para os pontos de atenção.
+
+Antes de entregar, confira se a soma das categorias é igual ao total.</pre>
+        </div>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex2">← Para onde foi o dinheiro</a><a class="next" href="#ex4">A skill do painel →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="ex4">
+        <div class="step-meta"><span class="kicker">Exercício 04</span></div>
+        <h2>Vire rotina: a skill do painel</h2>
+        <p class="lead">Todo mês chega uma fatura nova. Ensine uma vez, e o Claude atualiza o painel do mesmo jeito sempre.</p>
+        <ol class="passos">
+          <li>No mesmo chat do painel, cole o prompt 1 e salve a skill.</li>
+          <li>Baixe a fatura de novembro.</li>
+          <li>Abra um chat novo, anexe a fatura de novembro e o painel de outubro, e cole o prompt 2.</li>
+        </ol>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt 1</span><strong>Crie a skill</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Transforme o que fizemos nesta conversa em uma skill chamada painel-de-gastos, para eu usar todo mês.
+
+Quando eu anexar uma fatura nova e o painel do mês anterior, a skill deve:
+1. Ler a fatura e calcular com código: total, categorias, assinaturas, pontos de atenção, parcelas e maiores gastos.
+2. Usar as mesmas categorias do painel anterior, para dar para comparar os meses. Se um gasto não couber em nenhuma, criar uma categoria nova e me avisar.
+3. Atualizar o painel no mesmo modelo: trocar o bloco DADOS e acrescentar o mês novo em HISTORICO, sem apagar os meses anteriores.
+4. Dizer o que mudou em relação ao mês anterior: o que subiu, o que caiu, o que entrou e o que saiu.
+5. Conferir se a soma das categorias bate com o total antes de entregar.
+
+Regras: nunca inventar lançamento. Se algo na fatura estiver ilegível, perguntar.</pre>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="arquivos/fatura-novembro-2026.pdf" download="Fatura novembro 2026 - Banco Aurora.pdf">⬇ Baixar a fatura de novembro <small>(.pdf)</small></a>
+          <a class="btn ghost" href="arquivos/fatura-novembro-2026.csv" download="Fatura novembro 2026 - Banco Aurora.csv">⬇ Em planilha <small>(.csv)</small></a>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt 2</span><strong>Teste com novembro</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Use a skill painel-de-gastos.
+Anexei a fatura de novembro e o painel de outubro. Atualize o painel e me diga o que mudou.</pre>
+        </div>
+        <p class="depois">O painel de outubro é o que você criou no exercício 3. Para anexar, baixe o artefato ou use o painel pronto abaixo.</p>
+        <div class="btn-row">
+          <a class="btn ghost" href="arquivos/painel-de-outubro-pronto.html" download="Painel de outubro.html">⬇ Baixar o painel de outubro pronto <small>(.html)</small></a>
+        </div>
+        <div class="bloco"><h3>Não conseguiu salvar a skill?</h3><p>Baixe a skill pronta e suba em Personalizar › Habilidades › Criar habilidade › Fazer upload.</p>
+        <div class="btn-row">
+          <a class="btn ghost" href="arquivos/painel-de-gastos.zip" download="painel-de-gastos.zip">⬇ Baixar a skill pronta <small>(.zip)</small></a>
+        </div>
+        </div>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex3">← O painel dos gastos</a><a class="next" href="#ex5">Fotos e pastas →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="ex5">
+        <div class="step-meta"><span class="kicker">Exercício 05<span class="tag-pago">plano pago</span></span></div>
+        <h2>Fotos e pastas: o Claude organiza</h2>
+        <p class="lead">Com o Cowork, o Claude trabalha dentro de uma pasta do seu computador. Precisa do plano pago e do aplicativo do Claude instalado.</p>
+        <ol class="passos">
+          <li>Escolha um exemplo abaixo.</li>
+          <li>No aplicativo do Claude para computador, aponte a pasta que ele pode usar.</li>
+          <li>Cole o pedido e confira o plano antes de dar o ok.</li>
+        </ol>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">A</span><strong>Ache as minhas fotos</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Nesta pasta estão as fotos de uma festa. Anexei também uma foto minha.
+Encontre as fotos em que eu apareço e copie para uma pasta nova chamada "Minhas fotos".
+Antes de copiar, me diga quantas encontrou e me mostre algumas para eu conferir.
+Não apague nem mova as fotos originais.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">B</span><strong>Organize as fotos de um evento</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Nesta pasta estão as fotos de um evento, todas misturadas.
+Organize em pastas por momento (por exemplo: chegada, parabéns, brincadeiras, família) e separe as 20 melhores em uma pasta "Favoritas".
+Separe também as repetidas e as tremidas em uma pasta "Rever".
+Antes de mover qualquer coisa, me mostre o plano e espere o meu ok. Não apague nada.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">C</span><strong>Organize os documentos da casa</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Nesta pasta há contas, boletos, comprovantes e outros documentos da casa, com nomes confusos.
+
+Organize assim:
+1. Uma pasta para cada assunto: Contas da casa, Escola, Saúde, Carro e Compras e garantias.
+2. Renomeie cada arquivo assim: AAAA-MM - o que é (por exemplo: 2026-10 - Conta de luz).
+3. No fim, faça uma lista do que vence nos próximos 30 dias, com a data e o valor.
+
+Antes de mover qualquer coisa, me mostre o plano em uma tabela e espere o meu ok. Não apague nada.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">D</span><strong>Arrume a pasta Downloads</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Esta é a minha pasta Downloads, que está uma bagunça.
+Olhe o que tem aqui e proponha uma organização em poucas pastas, pelo tipo de arquivo e pelo assunto.
+Aponte o que parece repetido e o que tem mais de um ano, para eu decidir se apago.
+Antes de mover qualquer coisa, me mostre o plano e espere o meu ok. Não apague nada.</pre>
+        </div>
+        <div class="bloco"><h3>Não quer usar os seus arquivos?</h3><p>Baixe uma pasta de documentos da casa, todos fictícios, e use o exemplo C.</p>
+        <div class="btn-row">
+          <a class="btn ghost" href="arquivos/documentos-da-casa.zip" download="Documentos da casa.zip">⬇ Baixar os documentos da casa <small>(.zip)</small></a>
+        </div>
+        </div>
+        <p class="depois">O Claude mexe em arquivos de verdade. Comece por uma pasta de teste e peça sempre o plano antes.</p>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex4">← A skill do painel</a><a class="next" href="#ex6">A sua assistente →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="ex6">
+        <div class="step-meta"><span class="kicker">Exercício 06</span></div>
+        <h2>A sua assistente pessoal</h2>
+        <p class="lead">Um Projeto com as suas instruções, o seu e-mail e a sua agenda. Você escolhe as tarefas.</p>
+        <ol class="passos">
+          <li>Abra um chat novo, cole o prompt 1 e responda curto.</li>
+          <li>Claude › Projetos › Novo projeto. Nome: <strong>Minha assistente</strong>. Cole as instruções que o Claude escreveu.</li>
+          <li>Ligue os conectores do Gmail e do Google Agenda, em Personalizar › Conectores.</li>
+          <li>No Projeto, escolha uma tarefa do cardápio e cole.</li>
+        </ol>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt 1</span><strong>Crie a sua assistente</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Quero montar um Projeto no Claude que funcione como a minha assistente pessoal: ela lê o meu e-mail e a minha agenda, só para leitura, e me ajuda a organizar a semana.
+
+Me faça 4 perguntas, uma por vez, e espere a minha resposta antes da próxima:
+1. Como é a sua semana? O que se repete (trabalho, escola dos filhos, atividades, compromissos fixos)?
+2. Quais pessoas e assuntos não podem esperar? Por exemplo: a escola, a família, um médico, contas a pagar.
+3. O que costuma se perder no seu e-mail ou na sua agenda?
+4. Como você quer receber as entregas? Curtas ou detalhadas, em lista ou em tabela.
+
+No fim, escreva as instruções do Projeto, prontas para eu colar, com até 1.500 caracteres, neste formato:
+PAPEL: quem é a assistente e para quem trabalha.
+RECURSOS: o meu e-mail e a minha agenda, pelos conectores (só leitura).
+AÇÃO: o que ela prioriza e como decide o que é importante, a partir das minhas respostas.
+TOM: como eu quero receber as entregas.
+O QUE NÃO FAZER: nunca responder, enviar nem apagar e-mail. Nunca criar, mudar nem apagar compromisso. Não inventar o que não está no e-mail ou na agenda.
+
+Se uma resposta minha vier curta, siga em frente.</pre>
+        </div>
+        <h3 style="margin-top:1.6rem">Cardápio de tarefas</h3>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">A</span><strong>A minha semana</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Olhe a minha agenda dos próximos 7 dias e os e-mails que recebi nos últimos 7 dias.
+Monte um painel em um artefato com:
+1. A semana, dia a dia, com os compromissos.
+2. O que eu preciso preparar ou levar para cada compromisso, se o e-mail disser.
+3. Os e-mails que pedem uma resposta ou uma ação minha, do mais urgente para o menos urgente.
+No topo, as 3 coisas que eu não posso esquecer nesta semana.
+Não responda nem envie nenhum e-mail. Não mude a minha agenda.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">B</span><strong>Avisos da escola</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Leia os e-mails da escola dos últimos 14 dias.
+Faça uma lista com: as datas importantes, o que eu preciso mandar ou levar, o que eu preciso responder ou autorizar e os prazos.
+Ordene pela data. Se um aviso não tiver data, diga isso.
+Não responda nem envie nenhum e-mail.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">C</span><strong>Contas e boletos</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Procure nos meus e-mails dos últimos 30 dias tudo o que é conta, boleto ou fatura.
+Monte uma tabela com: o que é, o valor, o vencimento e se já parece pago.
+Ordene pelo vencimento e destaque o que vence nos próximos 7 dias.
+Não responda nem envie nenhum e-mail.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">D</span><strong>Minhas pendências</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Leia os e-mails recebidos e enviados dos últimos 14 dias e monte duas listas:
+1. O que eu pedi e ainda não responderam: para quem, o quê e desde quando.
+2. O que me pediram e eu ainda não respondi: quem pediu, o quê e o prazo, se houver.
+Ordene do mais antigo para o mais novo.
+Não responda nem envie nenhum e-mail.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">E</span><strong>Compras e entregas</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Procure nos meus e-mails dos últimos 30 dias as compras que eu fiz pela internet.
+Monte uma tabela com: a loja, o que comprei, o valor, a previsão de entrega e o prazo para troca ou devolução, se aparecer.
+Destaque o que ainda não chegou.
+Não responda nem envie nenhum e-mail.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">F</span><strong>Resumo do grupo do WhatsApp</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Anexei a conversa de um grupo do WhatsApp, que eu exportei (no grupo: Mais › Exportar conversa › Sem mídia).
+Faça um resumo do que importa das últimas 2 semanas: datas e combinados, o que eu preciso fazer, quem ficou de fazer o quê e as perguntas sem resposta.
+Ignore figurinhas, bom-dia e conversa paralela.</pre>
+        </div>
+        <p class="depois">Gostou de uma tarefa? Peça: “Transforme isso em uma skill”. No plano pago, dá para agendar para rodar toda semana.</p>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex5">← Fotos e pastas</a><a class="next" href="#casa">Para casa: Instagram →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="casa">
+        <div class="step-meta"><span class="kicker">Para casa · opcional</span></div>
+        <h2>Instagram no Claude, com a Composio</h2>
+        <p class="lead">O Claude não tem conector oficial para o Instagram. A Composio é um serviço de outra empresa que faz essa ponte.</p>
+        <ol class="passos">
+          <li>Você precisa de uma conta do Instagram profissional ou de criador. Conta pessoal não funciona.</li>
+          <li>Crie uma conta gratuita em composio.dev.</li>
+          <li>No Claude: Personalizar › Conectores › + › Personalizado. Cole o endereço <strong>https://connect.composio.dev/mcp</strong>.</li>
+          <li>Autorize a Composio no navegador. Depois peça ao Claude: “Conecte o meu Instagram” e autorize de novo.</li>
+          <li>Em cada conversa, ligue o conector em + › Conectores.</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn ghost" href="https://composio.dev/toolkits/instagram/framework/claude-cowork" target="_blank" rel="noopener">Guia da Composio ↗</a>
+        </div>
+        <p class="depois">A Composio não é da Anthropic: ao conectar, você dá a outra empresa acesso à sua conta. No plano gratuito do Claude, ela ocupa o único conector personalizado.</p>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex6">← A sua assistente</a></nav>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var steps = [].slice.call(document.querySelectorAll(".step"));
+  var links = [].slice.call(document.querySelectorAll(".sidebar nav a"));
+  function mostrar() {
+    var id = (location.hash || "#inicio").slice(1);
+    if (!document.getElementById(id) || !document.getElementById(id).classList.contains("step")) id = "inicio";
+    steps.forEach(function (s) { s.classList.toggle("active", s.id === id); });
+    links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + id); });
+    document.body.classList.remove("nav-open");
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+
+  document.querySelectorAll(".opc").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var o = b.getAttribute("data-opc");
+      document.querySelectorAll(".opc").forEach(function (x) { var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
+      document.querySelectorAll(".opcao").forEach(function (x) { x.hidden = x.getAttribute("data-opc") !== o; });
+    });
+  });
+
+  var toggle = document.querySelector(".menu-toggle");
+  toggle.addEventListener("click", function () {
+    var aberto = document.body.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded", aberto ? "true" : "false");
+  });
+  document.getElementById("overlay").addEventListener("click", function () { document.body.classList.remove("nav-open"); });
+
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var texto = btn.closest(".prompt").querySelector("pre").textContent;
+      function ok() {
+        btn.textContent = "Copiado ✓"; btn.classList.add("ok");
+        setTimeout(function () { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 1800);
+      }
+      function reserva() {
+        var t = document.createElement("textarea");
+        t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); ok(); } catch (e) { btn.textContent = "Selecione e copie"; }
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(ok, reserva);
+      else reserva();
+    });
+  });
+})();
+</script>
+</body>
+</html>

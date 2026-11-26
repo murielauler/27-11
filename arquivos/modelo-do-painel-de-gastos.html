@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de gastos</title>
+<style>
+  :root { --ink:#30251F; --muted:#755B4A; --faint:#a8968a; --accent:#EF701A; --accent-ink:#B34D13; --paper:#FFF9F1; --cream:#FFF3E8; --line:#E6D8CC; --ok:#2E7D5B; --alerta:#B94B65; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
+  .wrap { max-width:1100px; margin:0 auto; padding:30px 22px 50px; }
+  .kicker { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:34px; margin:4px 0 4px; }
+  h1 span { color:var(--accent); }
+  .resumo { color:var(--muted); font-size:15.5px; max-width:780px; }
+  h2 { font-family:Georgia,serif; font-weight:400; font-size:21px; margin:0 0 12px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .kpi.destaque { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .kpi small { display:block; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+  .kpi.destaque small { color:#F4A672; }
+  .kpi b { display:block; font-family:Georgia,serif; font-weight:400; font-size:27px; margin-top:4px; }
+  .kpi span { font-size:12.5px; color:var(--muted); } .kpi.destaque span { color:#D9CFC6; }
+  .grade { display:grid; grid-template-columns:1.15fr 1fr; gap:14px; margin-top:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .cats { display:grid; grid-template-columns:170px 1fr; gap:22px; align-items:center; }
+  .donut { width:170px; height:170px; border-radius:50%; position:relative; }
+  .donut::after { content:""; position:absolute; inset:34px; background:#fff; border-radius:50%; }
+  .donut div { position:absolute; inset:0; display:grid; place-items:center; z-index:1; text-align:center; font-size:12px; color:var(--muted); }
+  .donut div b { display:block; font-family:Georgia,serif; font-weight:400; font-size:19px; color:var(--ink); }
+  .linha-cat { display:grid; grid-template-columns:12px 1fr auto; gap:9px; align-items:center; font-size:13.5px; padding:4px 0; }
+  .linha-cat i { width:12px; height:12px; border-radius:3px; }
+  .linha-cat em { font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .alerta { border-left:4px solid var(--alerta); background:#FBEFF2; border-radius:0 10px 10px 0; padding:10px 14px; margin-bottom:9px; }
+  .alerta b { display:flex; justify-content:space-between; gap:10px; font-size:14.5px; } .alerta span { font-size:13px; color:var(--muted); }
+  .vazio { color:var(--faint); font-style:italic; font-size:13.5px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); padding:0 0 8px; border-bottom:1px solid var(--line); }
+  td { padding:8px 0; border-bottom:1px solid var(--line); vertical-align:top; } td.v, th.v { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td small { display:block; color:var(--accent-ink); font-size:12px; }
+  tr.total td { border-bottom:0; font-weight:700; }
+  .barra { height:7px; background:var(--cream); border-radius:99px; overflow:hidden; margin-top:5px; } .barra i { display:block; height:100%; background:var(--accent); border-radius:99px; }
+  .meses { display:flex; align-items:flex-end; gap:14px; height:150px; padding-top:22px; }
+  .mes { flex:1; max-width:90px; text-align:center; font-size:12.5px; color:var(--muted); display:flex; flex-direction:column; justify-content:flex-end; height:100%; }
+  .mes i { display:block; background:var(--line); border-radius:8px 8px 0 0; } .mes.atual i { background:var(--accent); }
+  .mes b { font-size:12.5px; color:var(--ink); font-weight:600; margin-bottom:4px; }
+  .rodape { margin-top:16px; font-size:12.5px; color:var(--faint); }
+  @media (max-width:820px) { .kpis { grid-template-columns:1fr 1fr; } .grade { grid-template-columns:1fr; } .cats { grid-template-columns:1fr; justify-items:center; } h1 { font-size:27px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Painel de gastos</div>
+  <h1>Para onde foi o dinheiro em <span id="mes"></span></h1>
+  <p class="resumo" id="resumo"></p>
+
+  <div class="kpis">
+    <div class="kpi destaque"><small>Total da fatura</small><b id="k-total"></b><span id="k-total-obs"></span></div>
+    <div class="kpi"><small>Assinaturas no mês</small><b id="k-ass"></b><span id="k-ass-obs"></span></div>
+    <div class="kpi"><small>Parcelas a vencer</small><b id="k-parc"></b><span>depois desta fatura</span></div>
+    <div class="kpi"><small>Dá para economizar</small><b id="k-eco"></b><span>resolvendo os pontos de atenção</span></div>
+  </div>
+
+  <div class="grade">
+    <section class="card"><h2>Por categoria</h2><div class="cats"><div class="donut" id="donut"><div><span><b id="d-total"></b>no mês</span></div></div><div id="cats"></div></div></section>
+    <section class="card"><h2>Pontos de atenção</h2><div id="atencao"></div></section>
+  </div>
+  <div class="grade">
+    <section class="card"><h2>Assinaturas</h2><table><thead><tr><th>Serviço</th><th class="v">Por mês</th><th class="v">Por ano</th></tr></thead><tbody id="ass"></tbody></table></section>
+    <section class="card"><h2>Compras parceladas</h2><div id="parc"></div></section>
+  </div>
+  <div class="grade">
+    <section class="card"><h2>Maiores gastos do mês</h2><table><tbody id="maiores"></tbody></table></section>
+    <section class="card"><h2>Mês a mês</h2><div class="meses" id="meses"></div></section>
+  </div>
+  <p class="rodape">Painel montado pelo Claude a partir da fatura do cartão. Confira os números na fatura antes de decidir.</p>
+</div>
+
+<script>
+/* =====================================================================
+   DADOS · TROQUE SÓ ESTE BLOCO. Não mude o visual nem o resto do script.
+   O modelo vem com um mês de EXEMPLO (setembro): substitua tudo pelos dados da fatura.
+   Valores em reais, como número (ex.: 1234.56). Ao atualizar para um mês
+   novo, troque tudo e ACRESCENTE o mês em HISTORICO, sem apagar os anteriores.
+   ===================================================================== */
+const MES = "setembro de 2026";
+const RESUMO = "EXEMPLO: a fatura fechou em R$ 5.716,30. Mercado e parcelas levam mais da metade. Há um seguro do cartão que vale conferir.";
+const TOTAL = 5716.30;
+const CATEGORIAS = [
+  { nome: "Compras parceladas", valor: 1661.70 },
+  { nome: "Mercado", valor: 1480.30 },
+  { nome: "Transporte", valor: 598.40 },
+  { nome: "Restaurantes e delivery", valor: 512.90 },
+  { nome: "Saúde e beleza", valor: 430.00 },
+  { nome: "Assinaturas", valor: 386.40 },
+  { nome: "Casa e pet", valor: 310.50 },
+  { nome: "Filhos e escola", valor: 284.20 },
+  { nome: "Outros", valor: 51.90 },
+];
+const ATENCAO = [   // o que parece erro ou desperdício; "valor" é quanto dá para economizar no mês
+  { titulo: "Seguro do cartão", valor: 12.90, detalhe: "R$ 12,90 por mês (R$ 154,80 por ano). Você pediu esse seguro?" },
+];
+const ASSINATURAS = [   // cada serviço entra uma vez; "obs" é opcional
+  { nome: "Academia Corpo Ativo", valor: 189.00 },
+  { nome: "Flixmais Streaming", valor: 55.90 },
+  { nome: "Cineprime", valor: 39.90 },
+  { nome: "Playkids+", valor: 34.90 },
+  { nome: "Revista Casa e Cia", valor: 29.90 },
+  { nome: "Somzap Música", valor: 21.90 },
+  { nome: "Nuvembox 200GB", valor: 14.90 },
+];
+const PARCELAS = [      // paga = parcela desta fatura; de = total de parcelas
+  { nome: "Buffet da festa", valor: 600.00, paga: 1, de: 3 },
+  { nome: "Viagem (Azulmar)", valor: 512.00, paga: 1, de: 6 },
+  { nome: "Geladeira (Magazine Lar)", valor: 389.90, paga: 3, de: 10 },
+  { nome: "Roupas (Moda Viva)", valor: 159.80, paga: 2, de: 5 },
+];
+const MAIORES = [
+  { nome: "Buffet Festa Feliz (parcela 1 de 3)", data: "19/09", valor: 600.00 },
+  { nome: "Viagem Azulmar (parcela 1 de 6)", data: "11/09", valor: 512.00 },
+  { nome: "Mercado Bom Dia", data: "13/09", valor: 478.20 },
+  { nome: "Geladeira (parcela 3 de 10)", data: "09/09", valor: 389.90 },
+  { nome: "Mercado Bom Dia", data: "27/09", valor: 356.10 },
+];
+const HISTORICO = [     // um item por mês, do mais antigo para o mais novo
+  { mes: "set/26", total: 5716.30 },
+];
+/* ======================= FIM DOS DADOS ======================= */
+
+const CORES = ["#EF701A", "#30251F", "#B34D13", "#F4A672", "#755B4A", "#2E7D5B", "#B94B65", "#D9B38C", "#a8968a", "#E6D8CC"];
+const R$ = (v) => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+const soma = (l, f) => l.reduce((a, x) => a + f(x), 0);
+
+$("mes").textContent = MES; $("resumo").textContent = RESUMO;
+$("k-total").textContent = R$(TOTAL); $("d-total").textContent = R$(TOTAL).replace(/,\d\d$/, "");
+const ant = HISTORICO.length > 1 ? HISTORICO[HISTORICO.length - 2] : null;
+if (ant) { const d = TOTAL - ant.total; $("k-total-obs").textContent = (d >= 0 ? "+" : "−") + R$(Math.abs(d)).replace("R$ ", "R$ ") + " em relação a " + ant.mes; }
+else $("k-total-obs").textContent = "primeiro mês do painel";
+const totAss = soma(ASSINATURAS, (a) => a.valor);
+$("k-ass").textContent = R$(totAss); $("k-ass-obs").textContent = ASSINATURAS.length + " serviços · " + R$(totAss * 12) + " por ano";
+$("k-parc").textContent = R$(soma(PARCELAS, (p) => (p.de - p.paga) * p.valor));
+$("k-eco").textContent = R$(soma(ATENCAO, (a) => a.valor));
+
+let ang = 0; const fatias = [];
+CATEGORIAS.forEach((c, i) => {
+  const cor = CORES[i % CORES.length], pct = c.valor / TOTAL * 100;
+  fatias.push(cor + " " + ang.toFixed(2) + "% " + (ang + pct).toFixed(2) + "%"); ang += pct;
+  $("cats").insertAdjacentHTML("beforeend", '<div class="linha-cat"><i style="background:' + cor + '"></i><span>' + esc(c.nome) + "</span><em>" + R$(c.valor) + " · " + pct.toFixed(0) + "%</em></div>");
+});
+$("donut").style.background = "conic-gradient(" + fatias.join(",") + ")";
+
+$("atencao").innerHTML = ATENCAO.length ? ATENCAO.map((a) => '<div class="alerta"><b><span style="color:inherit;font-size:inherit">' + esc(a.titulo) + "</span><span style=\"color:var(--alerta);font-size:inherit\">" + R$(a.valor) + "</span></b><span>" + esc(a.detalhe) + "</span></div>").join("") : '<p class="vazio">Nada estranho neste mês.</p>';
+$("ass").innerHTML = ASSINATURAS.map((a) => "<tr><td>" + esc(a.nome) + (a.obs ? "<small>" + esc(a.obs) + "</small>" : "") + '</td><td class="v">' + R$(a.valor) + '</td><td class="v">' + R$(a.valor * 12) + "</td></tr>").join("") +
+  '<tr class="total"><td>Total</td><td class="v">' + R$(totAss) + '</td><td class="v">' + R$(totAss * 12) + "</td></tr>";
+$("parc").innerHTML = PARCELAS.length ? PARCELAS.map((p) => '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>' + esc(p.nome) + "</span><span>" + R$(p.valor) + " · " + p.paga + " de " + p.de + '</span></div><div class="barra"><i style="width:' + (p.paga / p.de * 100) + '%"></i></div><div style="font-size:12px;color:var(--muted);margin-top:3px">' + (p.de - p.paga ? (p.de - p.paga === 1 ? "falta 1 parcela" : "faltam " + (p.de - p.paga) + " parcelas") + " · " + R$((p.de - p.paga) * p.valor) : "última parcela") + "</div></div>").join("") : '<p class="vazio">Nenhuma compra parcelada.</p>';
+$("maiores").innerHTML = MAIORES.map((m) => "<tr><td>" + esc(m.nome) + '<small style="color:var(--faint)">' + esc(m.data) + '</small></td><td class="v">' + R$(m.valor) + "</td></tr>").join("");
+const maxH = Math.max.apply(null, HISTORICO.map((h) => h.total));
+$("meses").innerHTML = HISTORICO.map((h, i) => '<div class="mes' + (i === HISTORICO.length - 1 ? " atual" : "") + '"><b>' + R$(h.total).replace(/,\d\d$/, "") + '</b><i style="height:' + Math.max(6, h.total / maxH * 100) + '%"></i>' + esc(h.mes) + "</div>").join("");
+</script>
+</body>
+</html>
