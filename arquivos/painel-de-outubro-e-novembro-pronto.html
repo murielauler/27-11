@@ -274,7 +274,7 @@ function corDe(nome) {
   AJ.novas.forEach((n) => { if (geral.indexOf(n) < 0) geral.push(n); });
   const i = geral.indexOf(nome); return CORES[(i < 0 ? geral.length : i) % CORES.length];
 }
-const parcela = (l) => { const m = /^(\d+)\s*\/\s*(\d+)$/.exec(l.parcela || ""); return m ? { paga: +m[1], de: +m[2] } : null; };
+const parcela = (l) => { if (/anuidade/i.test(l.descricao)) return null; const m = /^(\d+)\s*\/\s*(\d+)$/.exec(l.parcela || ""); return m ? { paga: +m[1], de: +m[2] } : null; };
 
 let atual = FATURAS.length - 1, filtroCat = "", filtroCartao = "", busca = "";
 
