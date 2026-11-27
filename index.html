@@ -185,7 +185,7 @@ details.docs summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
         <div class="cards">
           <a href="#ex1"><span class="part">EXERCÍCIO 01</span><h4>Ensine quem você é</h4><p>4 perguntas e o Claude escreve as suas instruções.</p></a>
           <a href="#ex2"><span class="part">EXERCÍCIO 02</span><h4>Para onde foi o dinheiro</h4><p>A fatura do cartão, explicada.</p></a>
-          <a href="#ex3"><span class="part">EXERCÍCIO 03</span><h4>O painel dos gastos</h4><p>A análise vira uma tela bonita.</p></a>
+          <a href="#ex3"><span class="part">EXERCÍCIO 03</span><h4>O painel dos gastos</h4><p>Um painel com dois meses para comparar.</p></a>
           <a href="#ex4"><span class="part">EXERCÍCIO 04</span><h4>A skill do painel</h4><p>Todo mês, o painel se atualiza.</p></a>
           <a href="#ex5"><span class="part">EXERCÍCIO 05</span><h4>Fotos e pastas</h4><p>O Claude organiza fotos e documentos.</p></a>
           <a href="#ex6"><span class="part">EXERCÍCIO 06</span><h4>A sua assistente</h4><p>E-mail e agenda em um lugar só.</p></a>
@@ -263,15 +263,15 @@ No fim, me diga em 3 linhas o que eu deveria resolver primeiro.</pre>
         <p class="lead">A planilha vira um painel para acompanhar o mês: gastos por categoria, maiores gastos, compras parceladas, a lista de todos os gastos e o comparativo entre meses. O modelo garante que o painel saia bonito e sempre igual. Ele vem com dois meses de exemplo.</p>
         <ol class="passos">
           <li>Baixe o modelo do painel.</li>
-          <li>No mesmo chat da fatura, anexe o modelo.</li>
-          <li>Cole o prompt.</li>
+          <li>No mesmo chat da fatura, anexe o modelo e cole o prompt 1.</li>
+          <li>Baixe a fatura de novembro, anexe no mesmo chat e cole o prompt 2. Depois, abra a aba Comparativo.</li>
         </ol>
         <div class="btn-row">
           <a class="btn primary" href="arquivos/modelo-do-painel-de-gastos.html" download="Modelo do painel de gastos.html">⬇ Baixar o modelo do painel <small>(.html)</small></a>
           <a class="btn ghost" href="arquivos/modelo-do-painel-de-gastos.html" target="_blank" rel="noopener">Ver o modelo com o exemplo ↗</a>
         </div>
         <div class="prompt">
-          <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
+          <div class="prompt-head"><span class="label">Prompt 1</span><strong>O painel de outubro</strong><button class="copy" type="button">Copiar</button></div>
 <pre>Anexei o arquivo "Modelo do painel de gastos.html". Transforme a planilha da fatura em um painel, em um artefato em HTML:
 
 - copie o modelo inteiro e mantenha o visual e a estrutura;
@@ -282,6 +282,28 @@ No fim, me diga em 3 linhas o que eu deveria resolver primeiro.</pre>
 Antes de entregar, confira se a soma dos lançamentos é igual ao total da fatura.</pre>
         </div>
         <p class="depois">No painel, troque a categoria de um gasto ou tire do mês o que não deve contar. Para gravar de vez, clique em Copiar ajustes para o Claude e cole no chat.</p>
+        <h3 style="margin-top:1.6rem">Agora, um segundo mês para comparar</h3>
+        <div class="btn-row">
+          <a class="btn primary" href="arquivos/fatura-novembro-2026.pdf" download="Fatura novembro 2026 - Banco Aurora.pdf">⬇ Baixar a fatura de novembro <small>(.pdf)</small></a>
+          <a class="btn ghost" href="arquivos/fatura-novembro-2026.csv" download="Fatura novembro 2026 - Banco Aurora.csv">⬇ Em planilha <small>(.csv)</small></a>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt 2</span><strong>Acrescente novembro</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Anexei a fatura de novembro. Acrescente este mês no painel:
+
+- leia a fatura com código e monte a planilha de novembro, igual à de outubro;
+- use as mesmas categorias de outubro; se um gasto não couber em nenhuma, crie uma e me avise;
+- acrescente novembro no fim de FATURAS, sem apagar outubro, e não mude mais nada no painel;
+- confira se a soma dos lançamentos de novembro é igual ao total da fatura.
+
+Depois, me diga em até 5 linhas o que mudou de outubro para novembro.</pre>
+        </div>
+        <div class="bloco"><h3>O painel de outubro não saiu?</h3><p>Baixe o painel pronto, anexe junto com a fatura de novembro e cole o prompt 2.</p>
+        <div class="btn-row">
+          <a class="btn ghost" href="arquivos/painel-de-outubro-pronto.html" download="Painel de outubro.html">⬇ Baixar o painel de outubro pronto <small>(.html)</small></a>
+          <a class="btn ghost" href="arquivos/painel-de-outubro-e-novembro-pronto.html" target="_blank" rel="noopener">Ver como fica com outubro e novembro ↗</a>
+        </div>
+        </div>
         <footer class="step-foot">
           <nav class="pn"><a href="#ex2">← Para onde foi o dinheiro</a><a class="next" href="#ex4">A skill do painel →</a></nav>
         </footer>
@@ -292,8 +314,8 @@ Antes de entregar, confira se a soma dos lançamentos é igual ao total da fatur
         <p class="lead">Todo mês chega uma fatura nova. Ensine uma vez, e o Claude atualiza o painel do mesmo jeito sempre.</p>
         <ol class="passos">
           <li>No mesmo chat do painel, cole o prompt 1 e salve a skill.</li>
-          <li>Baixe a fatura de novembro.</li>
-          <li>Abra um chat novo, anexe a fatura de novembro e o painel de outubro, e cole o prompt 2.</li>
+          <li>Baixe a fatura de dezembro e o seu painel (outubro e novembro).</li>
+          <li>Abra um chat novo, anexe a fatura de dezembro e o painel, e cole o prompt 2.</li>
         </ol>
         <div class="prompt">
           <div class="prompt-head"><span class="label">Prompt 1</span><strong>Crie a skill</strong><button class="copy" type="button">Copiar</button></div>
@@ -309,18 +331,18 @@ Quando eu anexar uma fatura nova e o painel do mês anterior, a skill deve:
 Regras: nunca inventar lançamento. Se algo na fatura estiver ilegível, perguntar.</pre>
         </div>
         <div class="btn-row">
-          <a class="btn primary" href="arquivos/fatura-novembro-2026.pdf" download="Fatura novembro 2026 - Banco Aurora.pdf">⬇ Baixar a fatura de novembro <small>(.pdf)</small></a>
-          <a class="btn ghost" href="arquivos/fatura-novembro-2026.csv" download="Fatura novembro 2026 - Banco Aurora.csv">⬇ Em planilha <small>(.csv)</small></a>
+          <a class="btn primary" href="arquivos/fatura-dezembro-2026.pdf" download="Fatura dezembro 2026 - Banco Aurora.pdf">⬇ Baixar a fatura de dezembro <small>(.pdf)</small></a>
+          <a class="btn ghost" href="arquivos/fatura-dezembro-2026.csv" download="Fatura dezembro 2026 - Banco Aurora.csv">⬇ Em planilha <small>(.csv)</small></a>
         </div>
         <div class="prompt">
-          <div class="prompt-head"><span class="label">Prompt 2</span><strong>Teste com novembro</strong><button class="copy" type="button">Copiar</button></div>
+          <div class="prompt-head"><span class="label">Prompt 2</span><strong>Teste com dezembro</strong><button class="copy" type="button">Copiar</button></div>
 <pre>Use a skill painel-de-gastos.
-Anexei a fatura de novembro e o painel de outubro. Atualize o painel e me diga o que mudou.</pre>
+Anexei a fatura de dezembro e o meu painel. Atualize o painel e me diga o que mudou.</pre>
         </div>
-        <p class="depois">O painel de outubro é o que você criou no exercício 3. Para anexar, baixe o artefato ou use o painel pronto abaixo.</p>
+        <p class="depois">O painel é o que você criou no exercício 3. Para anexar, baixe o artefato ou use o painel pronto abaixo.</p>
         <div class="btn-row">
-          <a class="btn ghost" href="arquivos/painel-de-outubro-pronto.html" download="Painel de outubro.html">⬇ Baixar o painel de outubro pronto <small>(.html)</small></a>
-          <a class="btn ghost" href="arquivos/painel-de-outubro-e-novembro-pronto.html" target="_blank" rel="noopener">Ver como fica com outubro e novembro ↗</a>
+          <a class="btn ghost" href="arquivos/painel-de-outubro-e-novembro-pronto.html" download="Painel de outubro e novembro.html">⬇ Baixar o painel de outubro e novembro pronto <small>(.html)</small></a>
+          <a class="btn ghost" href="arquivos/painel-de-outubro-a-dezembro-pronto.html" target="_blank" rel="noopener">Ver como fica com os três meses ↗</a>
         </div>
         <div class="bloco"><h3>Não conseguiu salvar a skill?</h3><p>Baixe a skill pronta e suba em Personalizar › Habilidades › Criar habilidade › Fazer upload.</p>
         <div class="btn-row">
