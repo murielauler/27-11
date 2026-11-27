@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de gastos</title>
+<style>
+  :root { --ink:#30251F; --muted:#755B4A; --faint:#a8968a; --accent:#EF701A; --accent-ink:#B34D13; --paper:#FFF9F1; --cream:#FFF3E8; --line:#E6D8CC; --sobe:#B94B65; --desce:#2E7D5B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 18px 50px; }
+  .topo { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .kicker { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:32px; margin:4px 0 0; }
+  h1 span { color:var(--accent); }
+  h2 { font-family:Georgia,serif; font-weight:400; font-size:20px; margin:0 0 10px; }
+  .abas { display:flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px; }
+  .abas button { border:0; background:none; font:inherit; font-size:14px; font-weight:600; color:var(--muted); padding:8px 18px; border-radius:999px; cursor:pointer; }
+  .abas button.ativa { background:var(--ink); color:#fff; }
+  .barra-mes { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 0; }
+  select, input[type=text] { font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:10px; padding:7px 10px; }
+  .sel-fatura { font-size:16px; font-weight:600; padding:8px 12px; }
+  .confere { font-size:13px; padding:5px 11px; border-radius:999px; }
+  .confere.ok { background:#E7F3EC; color:var(--desce); } .confere.erro { background:#FBEFF2; color:var(--sobe); }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-width:0; }
+  .kpi.destaque { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .kpi small { display:block; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+  .kpi.destaque small { color:#F4A672; }
+  .kpi b.txt { font-size:21px; }
+  .kpi b { display:block; font-family:Georgia,serif; font-weight:400; font-size:26px; margin-top:4px; overflow-wrap:anywhere; }
+  .kpi span { font-size:12.5px; color:var(--muted); } .kpi.destaque span { color:#D9CFC6; }
+  .grade { display:grid; grid-template-columns:1.1fr 1fr; gap:14px; margin-top:14px; }
+  .col { display:grid; gap:14px; align-content:start; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; min-width:0; }
+  .card + .card { margin-top:14px; } .grade .card + .card, .col .card + .card { margin-top:0; }
+  .dica { font-size:12.5px; color:var(--faint); margin:-4px 0 12px; }
+  .cat { display:block; width:100%; text-align:left; border:0; background:none; font:inherit; cursor:pointer; padding:6px 8px; margin:0 -8px; border-radius:8px; width:calc(100% + 16px); }
+  .cat:hover, .cat.sel { background:var(--cream); }
+  .cat-top { display:flex; justify-content:space-between; gap:10px; font-size:14px; }
+  .cat-top em { font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .cat-top i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; }
+  .trilho { height:8px; background:var(--cream); border-radius:99px; overflow:hidden; margin-top:5px; } .trilho i { display:block; height:100%; border-radius:99px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); padding:0 8px 8px 0; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:7px 8px 7px 0; border-bottom:1px solid var(--line); vertical-align:middle; }
+  td.v, th.v { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td small { display:block; color:var(--faint); font-size:12px; }
+  tr.total td { border-bottom:0; font-weight:700; }
+  .parc { margin-bottom:12px; } .parc-top { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; }
+  .parc .trilho i { background:var(--accent); } .parc div.obs { font-size:12px; color:var(--muted); margin-top:3px; }
+  .vazio { color:var(--faint); font-style:italic; font-size:13.5px; }
+  .lista-topo { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .lista-topo h2 { margin:0; }
+  .filtros { display:flex; gap:8px; flex-wrap:wrap; } .filtros input { width:160px; }
+  .rolagem { overflow-x:auto; margin:0 -4px; padding:0 4px; }
+  .lista { min-width:640px; }
+  .lista select { padding:4px 6px; font-size:13px; max-width:190px; }
+  .lista tr.mudou td:first-child { box-shadow:inset 3px 0 0 var(--accent); padding-left:8px; }
+  .lista tr.fora td { color:var(--faint); } .lista tr.fora td.desc, .lista tr.fora td.v { text-decoration:line-through; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent-ink); background:var(--cream); border-radius:6px; padding:1px 6px; margin-left:6px; text-decoration:none; }
+  .btn { font:inherit; font-size:13px; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
+  .btn:hover { border-color:var(--accent); } .btn.pri { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.mini { padding:3px 10px; font-size:12px; }
+  .acoes { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px; align-items:center; }
+  .acoes span { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  textarea { width:100%; min-height:130px; margin-top:12px; font:13px/1.5 ui-monospace,Menlo,monospace; border:1px solid var(--line); border-radius:10px; padding:10px; color:var(--ink); }
+  .aviso { background:var(--cream); border-radius:12px; padding:12px 16px; font-size:14px; color:var(--muted); margin-top:16px; }
+  .meses { display:flex; align-items:flex-end; gap:16px; height:200px; padding-top:28px; }
+  .mes { flex:1; max-width:110px; text-align:center; font-size:12.5px; color:var(--muted); display:flex; flex-direction:column; justify-content:flex-end; height:100%; }
+  .mes i { display:block; background:var(--line); border-radius:8px 8px 0 0; } .mes.atual i { background:var(--accent); }
+  .mes b { font-size:13px; color:var(--ink); font-weight:600; } .mes span { font-size:11.5px; margin-bottom:4px; }
+  .sobe { color:var(--sobe); } .desce { color:var(--desce); }
+  .comp td:first-child { white-space:nowrap; } .comp td i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; }
+  .rodape { margin-top:18px; font-size:12.5px; color:var(--faint); }
+  [hidden] { display:none !important; }
+  @media (max-width:860px) { .kpis { grid-template-columns:1fr 1fr; } .grade { grid-template-columns:1fr; } h1 { font-size:26px; } .kpi b, .kpi b.txt { font-size:20px; white-space:nowrap; } .kpi b.txt { white-space:normal; } .kpi { padding:12px; } .filtros input { width:100%; } .filtros { width:100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div><div class="kicker">Painel de gastos</div><h1 id="titulo">Para onde foi o dinheiro</h1></div>
+    <nav class="abas"><button class="ativa" data-aba="mes">Fatura do mês</button><button data-aba="comp">Comparativo</button></nav>
+  </header>
+
+  <main id="aba-mes">
+    <div class="barra-mes"><select id="sel-fatura" class="sel-fatura" aria-label="Escolha a fatura"></select><span id="confere" class="confere"></span></div>
+    <div class="kpis">
+      <div class="kpi destaque"><small>Gastos do mês</small><b id="k-total"></b><span id="k-total-obs"></span></div>
+      <div class="kpi"><small>Lançamentos</small><b id="k-qtd"></b><span id="k-qtd-obs"></span></div>
+      <div class="kpi"><small>Maior categoria</small><b id="k-cat" class="txt"></b><span id="k-cat-obs"></span></div>
+      <div class="kpi"><small>Parcelas a vencer</small><b id="k-parc"></b><span>depois desta fatura</span></div>
+    </div>
+    <div class="grade">
+      <section class="card"><h2>Por categoria</h2><p class="dica">Clique em uma categoria para ver os gastos dela na lista.</p><div id="cats"></div></section>
+      <div class="col">
+        <section class="card"><h2>Maiores gastos</h2><table><tbody id="maiores"></tbody></table></section>
+        <section class="card"><h2>Compras parceladas</h2><div id="parc"></div></section>
+      </div>
+    </div>
+    <section class="card" style="margin-top:14px">
+      <div class="lista-topo"><h2>Todos os gastos</h2>
+        <div class="filtros"><input type="text" id="busca" placeholder="Buscar gasto" aria-label="Buscar gasto"><select id="f-cat" aria-label="Filtrar por categoria"></select><select id="f-cartao" aria-label="Filtrar por cartão"></select></div></div>
+      <p class="dica">Discorda de uma categoria? Troque. Algo não deve contar neste mês? Tire. O painel recalcula na hora.</p>
+      <div class="rolagem"><table class="lista"><thead><tr><th>Data</th><th>Gasto</th><th>Cartão</th><th>Categoria</th><th class="v">Valor</th><th></th></tr></thead><tbody id="lista"></tbody><tfoot id="lista-total"></tfoot></table></div>
+      <div class="acoes">
+        <span><input type="text" id="nova-cat" placeholder="Nova categoria" aria-label="Nova categoria"><button class="btn" id="btn-nova">Criar categoria</button></span>
+        <span><button class="btn" id="btn-desfazer">Desfazer ajustes</button><button class="btn pri" id="btn-copiar">Copiar ajustes para o Claude</button></span>
+      </div>
+      <p class="dica" id="dica-ajustes" style="margin:10px 0 0">Os ajustes ficam guardados só neste navegador. Para gravar de vez no painel, copie e cole no chat do Claude.</p>
+      <textarea id="txt-ajustes" hidden readonly></textarea>
+    </section>
+  </main>
+
+  <main id="aba-comp" hidden>
+    <p class="aviso" id="comp-aviso" hidden>Por enquanto o painel tem um mês só. Quando você acrescentar a próxima fatura, a comparação aparece aqui.</p>
+    <section class="card" style="margin-top:16px"><h2>Total por mês</h2><div class="meses" id="meses"></div></section>
+    <section class="card"><h2>Categorias mês a mês</h2><p class="dica" id="comp-dica"></p><div class="rolagem"><table class="comp" id="comp"></table></div></section>
+  </main>
+
+  <p class="rodape">Painel montado pelo Claude a partir das faturas do cartão. Confira os números na fatura antes de decidir.</p>
+</div>
+
+<script>
+/* =====================================================================
+   DADOS · TROQUE SÓ ESTE BLOCO. Não mude o visual nem o resto do script.
+   FATURAS tem um item por mês, do mais antigo para o mais novo.
+   Mês novo: ACRESCENTE no fim da lista, sem apagar os meses anteriores.
+   Cada lançamento: data, descricao, cartao, categoria e valor (número, ex.: 1234.56).
+   Opcional: parcela: "4/10" (compra parcelada) e fora: true (não conta no mês).
+   Pagamento da fatura anterior não entra. Estorno entra com valor negativo.
+   "total" é o valor da fatura: o painel confere se a soma dos lançamentos bate.
+   Use sempre os mesmos nomes de categoria de um mês para o outro.
+   ===================================================================== */
+const FATURAS = [
+  {
+    nome: "Outubro de 2026",
+    total: 7341.04,
+    lancamentos: [
+      { data: "29/09", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 412.37 },
+      { data: "30/09", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 23.40 },
+      { data: "01/10", descricao: "Academia Corpo Ativo", cartao: "Helena", categoria: "Assinaturas", valor: 189.00 },
+      { data: "01/10", descricao: "Padaria Pao Quente", cartao: "Helena", categoria: "Mercado", valor: 33.30 },
+      { data: "02/10", descricao: "Entregaja Pizzaria do Bairro", cartao: "Virtual", categoria: "Restaurantes e delivery", valor: 68.90 },
+      { data: "03/10", descricao: "Posto Estrela", cartao: "Marcos", categoria: "Transporte", valor: 250.00 },
+      { data: "03/10", descricao: "Somzap Musica", cartao: "Virtual", categoria: "Assinaturas", valor: 21.90 },
+      { data: "04/10", descricao: "Rest Cantina da Nonna", cartao: "Helena", categoria: "Restaurantes e delivery", valor: 236.40 },
+      { data: "04/10", descricao: "Rest Cantina da Nonna", cartao: "Helena", categoria: "Restaurantes e delivery", valor: 236.40 },
+      { data: "05/10", descricao: "Flixmais Streaming", cartao: "Virtual", categoria: "Assinaturas", valor: 55.90 },
+      { data: "06/10", descricao: "Flixmais Streaming", cartao: "Virtual", categoria: "Assinaturas", valor: 55.90 },
+      { data: "06/10", descricao: "Drogaria Vida", cartao: "Helena", categoria: "Saúde e beleza", valor: 156.70 },
+      { data: "07/10", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 286.90 },
+      { data: "07/10", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 31.80 },
+      { data: "08/10", descricao: "Papelaria Arco-Iris", cartao: "Helena", categoria: "Filhos e escola", valor: 127.80 },
+      { data: "08/10", descricao: "Playkids+ Assinatura", cartao: "Virtual", categoria: "Assinaturas", valor: 34.90 },
+      { data: "09/07", descricao: "Magazine Lar Geladeira", cartao: "Helena", categoria: "Compras parceladas", valor: 389.90, parcela: "4/10" },
+      { data: "09/10", descricao: "Hortifruti da Vila", cartao: "Helena", categoria: "Mercado", valor: 87.50 },
+      { data: "10/10", descricao: "Fitapp Premium Renov Automatica", cartao: "Virtual", categoria: "Assinaturas", valor: 49.90 },
+      { data: "10/10", descricao: "Nuvembox 200GB", cartao: "Virtual", categoria: "Assinaturas", valor: 14.90 },
+      { data: "11/10", descricao: "Entregaja Sushi da Praca", cartao: "Virtual", categoria: "Restaurantes e delivery", valor: 142.00 },
+      { data: "11/09", descricao: "Viagem Azulmar", cartao: "Helena", categoria: "Compras parceladas", valor: 512.00, parcela: "2/6" },
+      { data: "12/10", descricao: "Livraria Ler Mais", cartao: "Marcos", categoria: "Filhos e escola", valor: 96.40 },
+      { data: "13/10", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 18.90 },
+      { data: "14/10", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 518.44 },
+      { data: "14/10", descricao: "Cineprime Assinatura", cartao: "Virtual", categoria: "Assinaturas", valor: 39.90 },
+      { data: "15/10", descricao: "Escola de Natacao Golfinho", cartao: "Helena", categoria: "Filhos e escola", valor: 280.00 },
+      { data: "15/10", descricao: "Seguro Cartao Protegido", cartao: "Helena", categoria: "Tarifas e seguros", valor: 12.90 },
+      { data: "16/10", descricao: "Petshop Amigo Fiel", cartao: "Marcos", categoria: "Casa e pet", valor: 178.50 },
+      { data: "16/10", descricao: "Padaria Pao Quente", cartao: "Helena", categoria: "Mercado", valor: 28.50 },
+      { data: "17/08", descricao: "Loja Moda Viva", cartao: "Helena", categoria: "Compras parceladas", valor: 159.80, parcela: "3/5" },
+      { data: "17/10", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 27.60 },
+      { data: "18/10", descricao: "Salao Espaco Bela", cartao: "Helena", categoria: "Saúde e beleza", valor: 210.00 },
+      { data: "18/10", descricao: "Cafe do Parque", cartao: "Marcos", categoria: "Restaurantes e delivery", valor: 38.00 },
+      { data: "19/09", descricao: "Buffet Festa Feliz", cartao: "Helena", categoria: "Compras parceladas", valor: 600.00, parcela: "2/3" },
+      { data: "20/10", descricao: "Posto Estrela", cartao: "Marcos", categoria: "Transporte", valor: 230.00 },
+      { data: "20/10", descricao: "Appgames (internacional)", cartao: "Virtual", categoria: "Compras internacionais", valor: 57.42 },
+      { data: "20/10", descricao: "IOF Compra Internacional", cartao: "Virtual", categoria: "Tarifas e seguros", valor: 2.01 },
+      { data: "21/10", descricao: "Entregaja Hamburgueria 77", cartao: "Virtual", categoria: "Restaurantes e delivery", valor: 79.80 },
+      { data: "21/10", descricao: "Revista Casa e Cia Digital", cartao: "Virtual", categoria: "Assinaturas", valor: 29.90 },
+      { data: "22/10", descricao: "Loja Casa Bela", cartao: "Helena", categoria: "Casa e pet", valor: 349.00 },
+      { data: "22/10", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 42.10 },
+      { data: "23/10", descricao: "Drogaria Vida", cartao: "Helena", categoria: "Saúde e beleza", valor: 89.90 },
+      { data: "24/10", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 193.20 },
+      { data: "24/10", descricao: "Eletro Center Fone", cartao: "Marcos", categoria: "Compras parceladas", valor: 133.00, parcela: "1/3" },
+      { data: "25/10", descricao: "Clinica Sorriso", cartao: "Helena", categoria: "Saúde e beleza", valor: 320.00 },
+      { data: "25/10", descricao: "Hortifruti da Vila", cartao: "Helena", categoria: "Mercado", valor: 64.30 },
+      { data: "26/10", descricao: "Estacionamento Centro", cartao: "Marcos", categoria: "Transporte", valor: 24.00 },
+      { data: "27/10", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 19.50 },
+      { data: "27/10", descricao: "Padaria Pao Quente", cartao: "Helena", categoria: "Mercado", valor: 41.20 },
+      { data: "28/10", descricao: "Anuidade (10/12)", cartao: "Helena", categoria: "Tarifas e seguros", valor: 39.00 },
+    ],
+  },
+  {
+    nome: "Novembro de 2026",
+    total: 5967.65,
+    lancamentos: [
+      { data: "29/10", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 388.15 },
+      { data: "30/10", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 26.70 },
+      { data: "01/11", descricao: "Academia Corpo Ativo", cartao: "Helena", categoria: "Assinaturas", valor: 189.00 },
+      { data: "02/11", descricao: "Padaria Pao Quente", cartao: "Helena", categoria: "Mercado", valor: 36.40 },
+      { data: "03/11", descricao: "Somzap Musica", cartao: "Virtual", categoria: "Assinaturas", valor: 24.90 },
+      { data: "03/11", descricao: "Posto Estrela", cartao: "Marcos", categoria: "Transporte", valor: 240.00 },
+      { data: "04/11", descricao: "Estorno Rest Cantina da Nonna", cartao: "Helena", categoria: "Restaurantes e delivery", valor: -236.40 },
+      { data: "05/11", descricao: "Flixmais Streaming", cartao: "Virtual", categoria: "Assinaturas", valor: 55.90 },
+      { data: "05/11", descricao: "Entregaja Pizzaria do Bairro", cartao: "Virtual", categoria: "Restaurantes e delivery", valor: 74.90 },
+      { data: "06/11", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 301.60 },
+      { data: "07/11", descricao: "Drogaria Vida", cartao: "Helena", categoria: "Saúde e beleza", valor: 112.30 },
+      { data: "08/11", descricao: "Playkids+ Assinatura", cartao: "Virtual", categoria: "Assinaturas", valor: 34.90 },
+      { data: "09/07", descricao: "Magazine Lar Geladeira", cartao: "Helena", categoria: "Compras parceladas", valor: 389.90, parcela: "5/10" },
+      { data: "10/11", descricao: "Nuvembox 200GB", cartao: "Virtual", categoria: "Assinaturas", valor: 14.90 },
+      { data: "11/09", descricao: "Viagem Azulmar", cartao: "Helena", categoria: "Compras parceladas", valor: 512.00, parcela: "3/6" },
+      { data: "11/11", descricao: "Hortifruti da Vila", cartao: "Helena", categoria: "Mercado", valor: 92.10 },
+      { data: "12/11", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 33.20 },
+      { data: "13/11", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 476.80 },
+      { data: "14/11", descricao: "Cineprime Assinatura", cartao: "Virtual", categoria: "Assinaturas", valor: 39.90 },
+      { data: "15/11", descricao: "Escola de Natacao Golfinho", cartao: "Helena", categoria: "Filhos e escola", valor: 280.00 },
+      { data: "15/11", descricao: "Seguro Cartao Protegido", cartao: "Helena", categoria: "Tarifas e seguros", valor: 12.90 },
+      { data: "16/11", descricao: "Rest Sabor da Serra", cartao: "Helena", categoria: "Restaurantes e delivery", valor: 184.60 },
+      { data: "17/08", descricao: "Loja Moda Viva", cartao: "Helena", categoria: "Compras parceladas", valor: 159.80, parcela: "4/5" },
+      { data: "18/11", descricao: "Petshop Amigo Fiel", cartao: "Marcos", categoria: "Casa e pet", valor: 96.00 },
+      { data: "19/09", descricao: "Buffet Festa Feliz", cartao: "Helena", categoria: "Compras parceladas", valor: 600.00, parcela: "3/3" },
+      { data: "20/11", descricao: "Posto Estrela", cartao: "Marcos", categoria: "Transporte", valor: 255.00 },
+      { data: "21/11", descricao: "Revista Casa e Cia Digital", cartao: "Virtual", categoria: "Assinaturas", valor: 29.90 },
+      { data: "21/11", descricao: "Entregaja Sushi da Praca", cartao: "Virtual", categoria: "Restaurantes e delivery", valor: 138.50 },
+      { data: "22/11", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 21.40 },
+      { data: "23/11", descricao: "Mercado Bom Dia", cartao: "Helena", categoria: "Mercado", valor: 214.90 },
+      { data: "24/10", descricao: "Eletro Center Fone", cartao: "Marcos", categoria: "Compras parceladas", valor: 133.00, parcela: "2/3" },
+      { data: "25/11", descricao: "Padaria Pao Quente", cartao: "Helena", categoria: "Mercado", valor: 30.10 },
+      { data: "26/11", descricao: "Urbi Corrida", cartao: "Virtual", categoria: "Transporte", valor: 29.80 },
+      { data: "27/11", descricao: "Magazine Lar Airfryer Black Friday", cartao: "Helena", categoria: "Casa e pet", valor: 399.00 },
+      { data: "27/11", descricao: "Loja Moda Viva Black Friday", cartao: "Helena", categoria: "Compras", valor: 289.90 },
+      { data: "27/11", descricao: "Brinquedos Pipoca Black Friday", cartao: "Helena", categoria: "Filhos e escola", valor: 246.70 },
+      { data: "28/11", descricao: "Anuidade (11/12)", cartao: "Helena", categoria: "Tarifas e seguros", valor: 39.00 },
+    ],
+  },
+];
+/* ======================= FIM DOS DADOS ======================= */
+
+const CORES = ["#EF701A", "#30251F", "#B34D13", "#F4A672", "#755B4A", "#2E7D5B", "#B94B65", "#D9B38C", "#5C7C99", "#a8968a", "#8C6BB1", "#C9A227"];
+const R$ = (v) => (v < 0 ? "−R$ " : "R$ ") + Math.abs(Number(v)).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+const soma = (l) => l.reduce((a, x) => a + x.valor, 0);
+const pct = (v, t) => (t ? (v / t * 100) : 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
+
+/* Ajustes feitos na tela (categoria trocada ou gasto tirado do mês). Ficam no navegador, se der. */
+const CHAVE = "painel-de-gastos-ajustes";
+let AJ = { mudancas: {}, novas: [] };
+try { const s = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (s && s.mudancas) AJ = s; } catch (e) {}
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(AJ)); } catch (e) {} };
+const chave = (f, i, l) => f.nome + "|" + i + "|" + l.descricao + "|" + l.valor;
+
+function itens(f) {
+  return f.lancamentos.map((l, i) => {
+    const m = AJ.mudancas[chave(f, i, l)] || {};
+    const categoria = m.categoria || l.categoria;
+    const fora = m.fora !== undefined ? m.fora : !!l.fora;
+    return Object.assign({}, l, { i, categoria, fora, mudou: categoria !== l.categoria || fora !== !!l.fora });
+  });
+}
+const contam = (f) => itens(f).filter((l) => !l.fora);
+function porCategoria(lista) {
+  const m = {}; lista.forEach((l) => { m[l.categoria] = (m[l.categoria] || 0) + l.valor; });
+  return Object.keys(m).map((nome) => ({ nome, valor: m[nome] })).sort((a, b) => b.valor - a.valor);
+}
+function todasCategorias() {
+  const s = new Set(AJ.novas);
+  FATURAS.forEach((f) => itens(f).forEach((l) => s.add(l.categoria)));
+  return Array.from(s).sort((a, b) => a.localeCompare(b, "pt-BR"));
+}
+function corDe(nome) {
+  const geral = porCategoria([].concat.apply([], FATURAS.map(contam))).map((c) => c.nome);
+  AJ.novas.forEach((n) => { if (geral.indexOf(n) < 0) geral.push(n); });
+  const i = geral.indexOf(nome); return CORES[(i < 0 ? geral.length : i) % CORES.length];
+}
+const parcela = (l) => { const m = /^(\d+)\s*\/\s*(\d+)$/.exec(l.parcela || ""); return m ? { paga: +m[1], de: +m[2] } : null; };
+
+let atual = FATURAS.length - 1, filtroCat = "", filtroCartao = "", busca = "";
+
+function desenharMes() {
+  const f = FATURAS[atual], todos = itens(f), lista = todos.filter((l) => !l.fora), total = soma(lista), cats = porCategoria(lista);
+  $("titulo").innerHTML = "Para onde foi o dinheiro em <span>" + esc(f.nome.toLowerCase()) + "</span>";
+  const somaFatura = soma(f.lancamentos), bate = Math.abs(somaFatura - f.total) < 0.005;
+  $("confere").className = "confere " + (bate ? "ok" : "erro");
+  $("confere").textContent = bate ? "✓ A soma dos lançamentos bate com a fatura (" + R$(f.total) + ")" : "A soma dos lançamentos (" + R$(somaFatura) + ") não bate com a fatura (" + R$(f.total) + ")";
+
+  $("k-total").textContent = R$(total);
+  const foraV = soma(todos.filter((l) => l.fora)), ant = atual > 0 ? FATURAS[atual - 1] : null;
+  let obs = foraV ? R$(foraV) + " tirados do mês" : "fatura de " + R$(f.total);
+  if (ant) { const d = total - soma(contam(ant)); obs += " · " + R$(Math.abs(d)) + (d >= 0 ? " a mais" : " a menos") + " que " + ant.nome.split(" ")[0].toLowerCase(); }
+  $("k-total-obs").textContent = obs;
+  const nFora = todos.length - lista.length;
+  $("k-qtd").textContent = lista.length;
+  $("k-qtd-obs").textContent = "em " + cats.length + " categorias" + (nFora ? " · " + nFora + " fora do mês" : "");
+  $("k-cat").textContent = cats.length ? cats[0].nome : "—";
+  $("k-cat-obs").textContent = cats.length ? R$(cats[0].valor) + " · " + pct(cats[0].valor, total) + " do mês" : "";
+  const parcs = lista.filter(parcela);
+  $("k-parc").textContent = R$(parcs.reduce((a, l) => { const p = parcela(l); return a + (p.de - p.paga) * l.valor; }, 0));
+
+  const max = Math.max.apply(null, cats.map((c) => c.valor).concat([1]));
+  $("cats").innerHTML = cats.map((c) => '<button class="cat' + (filtroCat === c.nome ? " sel" : "") + '" data-cat="' + esc(c.nome) + '"><div class="cat-top"><span><i style="background:' + corDe(c.nome) + '"></i>' + esc(c.nome) + "</span><em>" + R$(c.valor) + " · " + pct(c.valor, total) + '</em></div><div class="trilho"><i style="width:' + Math.max(0, c.valor / max * 100) + "%;background:" + corDe(c.nome) + '"></i></div></button>').join("") || '<p class="vazio">Nenhum gasto neste mês.</p>';
+  document.querySelectorAll(".cat").forEach((b) => b.onclick = () => { filtroCat = filtroCat === b.dataset.cat ? "" : b.dataset.cat; desenharMes(); if (filtroCat) $("lista").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
+  $("maiores").innerHTML = lista.slice().sort((a, b) => b.valor - a.valor).slice(0, 6).map((l) => "<tr><td>" + esc(l.descricao) + (l.parcela ? '<span class="tag">' + esc(l.parcela) + "</span>" : "") + "<small>" + esc(l.data) + " · " + esc(l.categoria) + '</small></td><td class="v">' + R$(l.valor) + "</td></tr>").join("");
+
+  $("parc").innerHTML = parcs.length ? parcs.map((l) => { const p = parcela(l), falta = p.de - p.paga;
+    return '<div class="parc"><div class="parc-top"><span>' + esc(l.descricao) + "</span><span>" + R$(l.valor) + " · " + p.paga + " de " + p.de + '</span></div><div class="trilho"><i style="width:' + (p.paga / p.de * 100) + '%"></i></div><div class="obs">' + (falta ? (falta === 1 ? "falta 1 parcela" : "faltam " + falta + " parcelas") + " · " + R$(falta * l.valor) : "última parcela") + "</div></div>"; }).join("") : '<p class="vazio">Nenhuma compra parcelada neste mês.</p>';
+
+  const cats2 = todasCategorias(), cartoes = Array.from(new Set(f.lancamentos.map((l) => l.cartao))).filter(Boolean);
+  if (filtroCat && cats2.indexOf(filtroCat) < 0) filtroCat = "";
+  $("f-cat").innerHTML = '<option value="">Todas as categorias</option>' + cats2.map((c) => "<option" + (c === filtroCat ? " selected" : "") + ">" + esc(c) + "</option>").join("");
+  $("f-cartao").innerHTML = '<option value="">Todos os cartões</option>' + cartoes.map((c) => "<option" + (c === filtroCartao ? " selected" : "") + ">" + esc(c) + "</option>").join("");
+  if (cartoes.length < 2) $("f-cartao").hidden = true; else $("f-cartao").hidden = false;
+  const q = busca.trim().toLowerCase();
+  const vis = todos.filter((l) => (!filtroCat || l.categoria === filtroCat) && (!filtroCartao || l.cartao === filtroCartao) && (!q || String(l.descricao).toLowerCase().indexOf(q) >= 0));
+  $("lista").innerHTML = vis.map((l) => '<tr class="' + (l.fora ? "fora " : "") + (l.mudou ? "mudou" : "") + '"><td>' + esc(l.data) + '</td><td class="desc">' + esc(l.descricao) + (l.parcela ? '<span class="tag">' + esc(l.parcela) + "</span>" : "") + "</td><td>" + esc(l.cartao || "") + '</td><td><select data-i="' + l.i + '" aria-label="Categoria">' + cats2.map((c) => "<option" + (c === l.categoria ? " selected" : "") + ">" + esc(c) + "</option>").join("") + '</select></td><td class="v">' + R$(l.valor) + '</td><td class="v"><button class="btn mini" data-fora="' + l.i + '">' + (l.fora ? "Voltar" : "Tirar do mês") + "</button></td></tr>").join("") || '<tr><td colspan="6" class="vazio">Nenhum gasto com esse filtro.</td></tr>';
+  const visC = vis.filter((l) => !l.fora);
+  $("lista-total").innerHTML = '<tr class="total"><td></td><td>' + visC.length + (visC.length === 1 ? " gasto" : " gastos") + (filtroCat || filtroCartao || q ? " no filtro" : " no mês") + '</td><td></td><td></td><td class="v">' + R$(soma(visC)) + "</td><td></td></tr>";
+  document.querySelectorAll("#lista select").forEach((s) => s.onchange = () => ajustar(+s.dataset.i, { categoria: s.value }));
+  document.querySelectorAll("#lista [data-fora]").forEach((b) => b.onclick = () => { const l = todos[+b.dataset.fora]; ajustar(l.i, { fora: !l.fora }); });
+  const n = Object.keys(AJ.mudancas).length;
+  $("btn-copiar").textContent = n ? "Copiar ajustes para o Claude (" + n + ")" : "Copiar ajustes para o Claude";
+}
+
+function ajustar(i, mud) {
+  const f = FATURAS[atual], l = f.lancamentos[i], k = chave(f, i, l), m = Object.assign({}, AJ.mudancas[k] || {}, mud);
+  if (m.categoria === l.categoria) delete m.categoria;
+  if (m.fora !== undefined && m.fora === !!l.fora) delete m.fora;
+  if (Object.keys(m).length) AJ.mudancas[k] = m; else delete AJ.mudancas[k];
+  salvar(); desenharMes();
+}
+
+function textoAjustes() {
+  const linhas = [];
+  FATURAS.forEach((f) => {
+    const mud = itens(f).filter((l) => l.mudou);
+    if (!mud.length) return;
+    linhas.push("Fatura de " + f.nome.toLowerCase() + ":");
+    mud.forEach((l) => {
+      const o = f.lancamentos[l.i], partes = [];
+      if (l.categoria !== o.categoria) partes.push('categoria passa a ser "' + l.categoria + '"');
+      if (l.fora !== !!o.fora) partes.push(l.fora ? "não conta neste mês (fora: true)" : "volta a contar no mês (tirar o fora)");
+      linhas.push("- " + o.data + " " + o.descricao + " (" + R$(o.valor) + "): " + partes.join(" e "));
+    });
+  });
+  if (!linhas.length) return "";
+  return "Atualize o bloco DADOS do painel com estes ajustes que eu fiz na tela. Não mude mais nada.\n\n" + linhas.join("\n");
+}
+
+function desenharComp() {
+  const meses = FATURAS.map((f) => ({ nome: f.nome, curto: f.nome.slice(0, 3).toLowerCase() + "/" + ((/\d{4}/.exec(f.nome) || [""])[0].slice(-2)), lista: contam(f) }));
+  meses.forEach((m) => { m.total = soma(m.lista); m.cats = porCategoria(m.lista); });
+  $("comp-aviso").hidden = meses.length > 1;
+  const max = Math.max.apply(null, meses.map((m) => m.total).concat([1]));
+  $("meses").innerHTML = meses.map((m, i) => { const d = i ? m.total - meses[i - 1].total : null;
+    return '<div class="mes' + (i === meses.length - 1 ? " atual" : "") + '"><b>' + R$(m.total).replace(/,\d\d$/, "") + "</b><span" + (d === null ? ">&nbsp;" : ' class="' + (d > 0 ? "sobe" : "desce") + '">' + (d > 0 ? "▲ " : "▼ ") + R$(Math.abs(d)).replace(/,\d\d$/, "").slice(3)) + '</span><i style="height:' + Math.max(4, m.total / max * 100) + '%"></i>' + esc(m.curto) + "</div>"; }).join("");
+  const ult = meses[meses.length - 1], pen = meses.length > 1 ? meses[meses.length - 2] : null;
+  const nomes = porCategoria([].concat.apply([], meses.map((m) => m.lista))).map((c) => c.nome);
+  nomes.sort((a, b) => ((ult.cats.find((c) => c.nome === b) || { valor: 0 }).valor) - ((ult.cats.find((c) => c.nome === a) || { valor: 0 }).valor));
+  const val = (m, n) => (m.cats.find((c) => c.nome === n) || { valor: 0 }).valor;
+  $("comp-dica").textContent = pen ? "Variação: " + ult.nome.toLowerCase() + " comparado com " + pen.nome.toLowerCase() + "." : "";
+  const varia = (a, b) => { const d = a - b; if (Math.abs(d) < 0.005) return '<span style="color:var(--faint)">=</span>'; return '<span class="' + (d > 0 ? "sobe" : "desce") + '">' + (d > 0 ? "▲ " : "▼ ") + R$(Math.abs(d)).slice(3) + "</span>"; };
+  $("comp").innerHTML = "<thead><tr><th>Categoria</th>" + meses.map((m) => '<th class="v">' + esc(m.curto) + "</th>").join("") + (pen ? '<th class="v">Variação</th>' : "") + "</tr></thead><tbody>" +
+    nomes.map((n) => '<tr><td><i style="background:' + corDe(n) + '"></i>' + esc(n) + "</td>" + meses.map((m) => '<td class="v">' + (val(m, n) ? R$(val(m, n)) : '<span style="color:var(--faint)">—</span>') + "</td>").join("") + (pen ? '<td class="v">' + varia(val(ult, n), val(pen, n)) + "</td>" : "") + "</tr>").join("") +
+    '<tr class="total"><td>Total</td>' + meses.map((m) => '<td class="v">' + R$(m.total) + "</td>").join("") + (pen ? '<td class="v">' + varia(ult.total, pen.total) + "</td>" : "") + "</tr></tbody>";
+}
+
+$("sel-fatura").innerHTML = FATURAS.map((f, i) => '<option value="' + i + '"' + (i === atual ? " selected" : "") + ">Fatura de " + esc(f.nome.toLowerCase()) + "</option>").join("");
+$("sel-fatura").onchange = (e) => { atual = +e.target.value; filtroCat = ""; filtroCartao = ""; desenharMes(); };
+$("f-cat").onchange = (e) => { filtroCat = e.target.value; desenharMes(); };
+$("f-cartao").onchange = (e) => { filtroCartao = e.target.value; desenharMes(); };
+$("busca").oninput = (e) => { busca = e.target.value; desenharMes(); };
+$("btn-nova").onclick = () => { const n = $("nova-cat").value.trim(); if (!n) return; if (todasCategorias().indexOf(n) < 0) AJ.novas.push(n); $("nova-cat").value = ""; salvar(); desenharMes(); };
+$("btn-desfazer").onclick = () => { AJ = { mudancas: {}, novas: [] }; salvar(); $("txt-ajustes").hidden = true; desenharMes(); };
+$("btn-copiar").onclick = () => {
+  const t = textoAjustes(), ta = $("txt-ajustes");
+  if (!t) { ta.hidden = false; ta.value = "Nenhum ajuste ainda. Troque uma categoria ou tire um gasto do mês na lista acima."; return; }
+  ta.hidden = false; ta.value = t; ta.focus(); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  const fim = (sim) => { $("btn-copiar").textContent = sim ? "Copiado! Cole no chat do Claude" : "Selecione o texto abaixo e copie"; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => fim(true), () => fim(ok)); else fim(ok);
+};
+document.querySelectorAll(".abas button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".abas button").forEach((x) => x.classList.toggle("ativa", x === b));
+  $("aba-mes").hidden = b.dataset.aba !== "mes"; $("aba-comp").hidden = b.dataset.aba !== "comp";
+  if (b.dataset.aba === "comp") { $("titulo").innerHTML = "Como os gastos mudam <span>mês a mês</span>"; desenharComp(); } else desenharMes();
+});
+desenharMes();
+</script>
+</body>
+</html>

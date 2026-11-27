@@ -225,7 +225,7 @@ Quem sou | Para que uso o Claude | Como quero as respostas | O que evitar.</pre>
       <section class="step" id="ex2">
         <div class="step-meta"><span class="kicker">Exercício 02</span></div>
         <h2>Para onde foi o meu dinheiro?</h2>
-        <p class="lead">Uma fatura de cartão fictícia, igual para todas. Assim dá para comparar as respostas. Depois, repita com a sua.</p>
+        <p class="lead">Uma fatura de cartão fictícia, igual para todas. Assim dá para comparar as respostas. O Claude organiza a fatura em uma planilha e responde às perguntas no chat. Depois, repita com a sua.</p>
         <ol class="passos">
           <li>Baixe a fatura de outubro.</li>
           <li>Abra um chat novo no Claude e anexe a fatura.</li>
@@ -237,19 +237,22 @@ Quem sou | Para que uso o Claude | Como quero as respostas | O que evitar.</pre>
         </div>
         <div class="prompt">
           <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
-<pre>Anexei a fatura do meu cartão de crédito. Me ajude a entender para onde foi o meu dinheiro:
+<pre>Anexei a fatura do meu cartão de crédito. Faça duas coisas, nesta ordem.
 
+Primeiro, organize a fatura em uma planilha do Excel, com uma linha por gasto e as colunas Data, Descrição, Cartão, Categoria, Parcela e Valor. O pagamento da fatura anterior não entra. Estorno entra com valor negativo.
+
+Depois, responda aqui no chat, sem criar painel nem gráfico:
 1. Qual é o total da fatura e quantos lançamentos ela tem?
-2. Agrupe os gastos em categorias. Mostre o total e o percentual de cada uma, da maior para a menor.
+2. Quanto foi em cada categoria? Mostre o total e o percentual de cada uma, da maior para a menor.
 3. Liste as assinaturas, contando cada serviço uma vez, e quanto elas somam por mês e por ano.
 4. Aponte o que parece estranho: cobrança repetida, renovação automática, seguro ou tarifa que eu posso não ter pedido.
 5. Liste as compras parceladas e quanto ainda falta pagar depois desta fatura.
 
-Calcule com código, não de cabeça, e confira se a soma das categorias bate com o total.
+Calcule com código, não de cabeça, e confira se a soma da planilha bate com o total da fatura.
 Não invente nenhum lançamento.
 No fim, me diga em 3 linhas o que eu deveria resolver primeiro.</pre>
         </div>
-        <p class="depois">Confira um número na fatura. Depois, faça de novo com a sua própria fatura, em outro chat.</p>
+        <p class="depois">A planilha aparece ao lado da conversa. Confira um número dela na fatura. Depois, faça de novo com a sua própria fatura, em outro chat.</p>
         <footer class="step-foot">
           <nav class="pn"><a href="#ex1">← Ensine quem você é</a><a class="next" href="#ex3">O painel dos gastos →</a></nav>
         </footer>
@@ -257,7 +260,7 @@ No fim, me diga em 3 linhas o que eu deveria resolver primeiro.</pre>
       <section class="step" id="ex3">
         <div class="step-meta"><span class="kicker">Exercício 03</span></div>
         <h2>O painel dos gastos</h2>
-        <p class="lead">A análise vira uma tela para você acompanhar. O modelo garante que o painel saia bonito e sempre igual. Ele vem com um mês de exemplo.</p>
+        <p class="lead">A planilha vira um painel para acompanhar o mês: gastos por categoria, maiores gastos, compras parceladas, a lista de todos os gastos e o comparativo entre meses. O modelo garante que o painel saia bonito e sempre igual. Ele vem com dois meses de exemplo.</p>
         <ol class="passos">
           <li>Baixe o modelo do painel.</li>
           <li>No mesmo chat da fatura, anexe o modelo.</li>
@@ -269,15 +272,16 @@ No fim, me diga em 3 linhas o que eu deveria resolver primeiro.</pre>
         </div>
         <div class="prompt">
           <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
-<pre>Anexei o arquivo "Modelo do painel de gastos.html". Transforme a análise da fatura em um painel, em um artefato em HTML:
+<pre>Anexei o arquivo "Modelo do painel de gastos.html". Transforme a planilha da fatura em um painel, em um artefato em HTML:
 
 - copie o modelo inteiro e mantenha o visual e a estrutura;
-- troque só o bloco DADOS, no começo do script, pelos números desta fatura;
-- o modelo vem com um mês de exemplo: apague o exemplo inteiro, inclusive em HISTORICO, e deixe só o mês desta fatura;
-- na lista de assinaturas, cada serviço entra uma vez. Cobrança repetida vai para os pontos de atenção.
+- troque só o bloco DADOS, no começo do script;
+- o modelo vem com dois meses de exemplo: apague os dois e coloque só esta fatura;
+- cada linha da planilha vira um lançamento, com a mesma categoria.
 
-Antes de entregar, confira se a soma das categorias é igual ao total.</pre>
+Antes de entregar, confira se a soma dos lançamentos é igual ao total da fatura.</pre>
         </div>
+        <p class="depois">No painel, troque a categoria de um gasto ou tire do mês o que não deve contar. Para gravar de vez, clique em Copiar ajustes para o Claude e cole no chat.</p>
         <footer class="step-foot">
           <nav class="pn"><a href="#ex2">← Para onde foi o dinheiro</a><a class="next" href="#ex4">A skill do painel →</a></nav>
         </footer>
@@ -296,11 +300,11 @@ Antes de entregar, confira se a soma das categorias é igual ao total.</pre>
 <pre>Transforme o que fizemos nesta conversa em uma skill chamada painel-de-gastos, para eu usar todo mês.
 
 Quando eu anexar uma fatura nova e o painel do mês anterior, a skill deve:
-1. Ler a fatura e calcular com código: total, categorias, assinaturas, pontos de atenção, parcelas e maiores gastos.
-2. Usar as mesmas categorias do painel anterior, para dar para comparar os meses. Se um gasto não couber em nenhuma, criar uma categoria nova e me avisar.
-3. Atualizar o painel no mesmo modelo: trocar o bloco DADOS e acrescentar o mês novo em HISTORICO, sem apagar os meses anteriores.
-4. Dizer o que mudou em relação ao mês anterior: o que subiu, o que caiu, o que entrou e o que saiu.
-5. Conferir se a soma das categorias bate com o total antes de entregar.
+1. Ler a fatura e montar a planilha do mês, uma linha por gasto, calculando com código.
+2. Usar as mesmas categorias do painel anterior. Se um gasto não couber em nenhuma, criar uma categoria nova e me avisar.
+3. Atualizar o painel no mesmo modelo: trocar só o bloco DADOS e acrescentar o mês novo no fim de FATURAS, sem apagar os meses anteriores.
+4. Dizer no chat o que mudou em relação ao mês anterior: o que subiu, o que caiu, o que entrou e o que saiu.
+5. Conferir se a soma dos lançamentos bate com o total da fatura antes de entregar.
 
 Regras: nunca inventar lançamento. Se algo na fatura estiver ilegível, perguntar.</pre>
         </div>
@@ -316,6 +320,7 @@ Anexei a fatura de novembro e o painel de outubro. Atualize o painel e me diga o
         <p class="depois">O painel de outubro é o que você criou no exercício 3. Para anexar, baixe o artefato ou use o painel pronto abaixo.</p>
         <div class="btn-row">
           <a class="btn ghost" href="arquivos/painel-de-outubro-pronto.html" download="Painel de outubro.html">⬇ Baixar o painel de outubro pronto <small>(.html)</small></a>
+          <a class="btn ghost" href="arquivos/painel-de-outubro-e-novembro-pronto.html" target="_blank" rel="noopener">Ver como fica com outubro e novembro ↗</a>
         </div>
         <div class="bloco"><h3>Não conseguiu salvar a skill?</h3><p>Baixe a skill pronta e suba em Personalizar › Habilidades › Criar habilidade › Fazer upload.</p>
         <div class="btn-row">
