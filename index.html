@@ -166,9 +166,10 @@ details.docs summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
       <a href="#ex1"><span class="n">01</span><span>Ensine quem você é</span></a>
       <a href="#ex2"><span class="n">02</span><span>Para onde foi o dinheiro</span></a>
       <a href="#ex3"><span class="n">03</span><span>O painel dos gastos</span></a>
-      <a href="#ex4"><span class="n">04</span><span>A skill do painel</span></a>
-      <a href="#ex5"><span class="n">05</span><span>Fotos e pastas</span></a>
-      <a href="#ex6"><span class="n">06</span><span>A sua assistente</span></a>
+      <a href="#ex4"><span class="n">04</span><span>Pastas e arquivos</span></a>
+      <a href="#ex5"><span class="n">05</span><span>A sua skill</span></a>
+      <a href="#ex6"><span class="n">06</span><span>Os seus apps</span></a>
+      <a href="#ex7"><span class="n">07</span><span>Tarefa agendada</span></a>
       <a href="#casa"><span class="n">—</span><span>Para casa: Instagram</span></a>
     </nav>
     <div class="side-box"><strong>Dados fictícios.</strong> As faturas e os documentos dos exercícios são inventados. Cuidado com dados sensíveis ao usar os seus.</div>
@@ -186,9 +187,10 @@ details.docs summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
           <a href="#ex1"><span class="part">EXERCÍCIO 01</span><h4>Ensine quem você é</h4><p>4 perguntas e o Claude escreve as suas instruções.</p></a>
           <a href="#ex2"><span class="part">EXERCÍCIO 02</span><h4>Para onde foi o dinheiro</h4><p>A fatura do cartão, explicada.</p></a>
           <a href="#ex3"><span class="part">EXERCÍCIO 03</span><h4>O painel dos gastos</h4><p>Um painel com dois meses para comparar.</p></a>
-          <a href="#ex4"><span class="part">EXERCÍCIO 04</span><h4>A skill do painel</h4><p>Todo mês, o painel se atualiza.</p></a>
-          <a href="#ex5"><span class="part">EXERCÍCIO 05</span><h4>Fotos e pastas</h4><p>O Claude organiza fotos e documentos.</p></a>
-          <a href="#ex6"><span class="part">EXERCÍCIO 06</span><h4>A sua assistente</h4><p>E-mail e agenda em um lugar só.</p></a>
+          <a href="#ex4"><span class="part">EXERCÍCIO 04</span><h4>Pastas e arquivos</h4><p>O Claude organiza fotos, documentos e notas.</p></a>
+          <a href="#ex5"><span class="part">EXERCÍCIO 05</span><h4>A sua skill</h4><p>Ensine uma vez, ele repete sempre.</p></a>
+          <a href="#ex6"><span class="part">EXERCÍCIO 06</span><h4>Os seus apps</h4><p>Conecte o e-mail e a agenda.</p></a>
+          <a href="#ex7"><span class="part">EXERCÍCIO 07</span><h4>Tarefa agendada</h4><p>As notícias do seu tema, todo dia.</p></a>
           <a href="#casa"><span class="part">PARA CASA</span><h4>Para casa: Instagram</h4><p>Passo a passo, opcional.</p></a>
         </div>
         <footer class="step-foot">
@@ -305,20 +307,91 @@ Depois, me diga em até 5 linhas o que mudou de outubro para novembro.</pre>
         </div>
         </div>
         <footer class="step-foot">
-          <nav class="pn"><a href="#ex2">← Para onde foi o dinheiro</a><a class="next" href="#ex4">A skill do painel →</a></nav>
+          <nav class="pn"><a href="#ex2">← Para onde foi o dinheiro</a><a class="next" href="#ex4">Pastas e arquivos →</a></nav>
         </footer>
       </section>
       <section class="step" id="ex4">
-        <div class="step-meta"><span class="kicker">Exercício 04</span></div>
-        <h2>Vire rotina: a skill do painel</h2>
-        <p class="lead">Todo mês chega uma fatura nova. Ensine uma vez, e o Claude atualiza o painel do mesmo jeito sempre.</p>
+        <div class="step-meta"><span class="kicker">Exercício 04<span class="tag-pago">plano pago</span></span></div>
+        <h2>Pastas e arquivos: escolha um desafio</h2>
+        <p class="lead">Com o Cowork, o Claude trabalha dentro de uma pasta do seu computador. Precisa do plano pago e do aplicativo do Claude instalado. Use uma pasta sua ou baixe uma pasta fictícia.</p>
         <ol class="passos">
-          <li>No mesmo chat do painel, cole o prompt 1 e salve a skill.</li>
-          <li>Baixe a fatura de dezembro e o seu painel (outubro e novembro).</li>
-          <li>Abra um chat novo, anexe a fatura de dezembro e o painel, e cole o prompt 2.</li>
+          <li>Escolha um desafio abaixo.</li>
+          <li>No aplicativo do Claude para computador, aponte a pasta que ele pode usar.</li>
+          <li>Cole o pedido e confira o plano antes de dar o ok.</li>
         </ol>
         <div class="prompt">
-          <div class="prompt-head"><span class="label">Prompt 1</span><strong>Crie a skill</strong><button class="copy" type="button">Copiar</button></div>
+          <div class="prompt-head"><span class="label">A</span><strong>Ache as minhas fotos</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Nesta pasta estão as fotos de uma festa. Anexei também uma foto minha.
+Encontre as fotos em que eu apareço e copie para uma pasta nova chamada "Minhas fotos".
+Antes de copiar, me diga quantas encontrou e me mostre algumas para eu conferir.
+Não apague nem mova as fotos originais.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">B</span><strong>Arrume a pasta Downloads</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Esta é a minha pasta Downloads, que está uma bagunça.
+Olhe o que tem aqui e proponha uma organização em poucas pastas, pelo tipo de arquivo e pelo assunto.
+Aponte o que parece repetido e o que tem mais de um ano, para eu decidir se apago.
+Antes de mover qualquer coisa, me mostre o plano e espere o meu ok. Não apague nada.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">C</span><strong>Organize os documentos da casa</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Nesta pasta há contas, boletos, comprovantes e outros documentos da casa, com nomes confusos.
+
+Organize assim:
+1. Uma pasta para cada assunto: Contas da casa, Escola, Saúde, Carro e Compras e garantias.
+2. Renomeie cada arquivo assim: AAAA-MM - o que é (por exemplo: 2026-10 - Conta de luz).
+3. No fim, faça uma lista do que vence nos próximos 30 dias, com a data e o valor.
+
+Antes de mover qualquer coisa, me mostre o plano em uma tabela e espere o meu ok. Não apague nada.</pre>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">D</span><strong>Organize as notas fiscais</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Nesta pasta há notas fiscais com nomes confusos, em PDF, XML e imagem.
+
+Organize assim:
+1. Leia cada nota e descubra a data, o fornecedor, o número e o valor.
+2. Crie uma pasta para cada ano e, dentro dela, uma para cada mês.
+3. Renomeie cada arquivo assim: AAAA-MM-DD_Fornecedor_NF-número_R$valor.
+4. No fim, faça uma planilha com todas as notas: data, fornecedor, número, valor e nome do arquivo.
+
+Antes de mover qualquer coisa, me mostre o plano em uma tabela e espere o meu ok. Não apague nada.</pre>
+        </div>
+        <div class="bloco"><h3>Não quer usar os seus arquivos?</h3><p>Baixe uma pasta fictícia: os documentos da casa para o desafio C ou as notas fiscais para o desafio D. Descompacte antes de apontar a pasta.</p>
+        <div class="btn-row">
+          <a class="btn ghost" href="arquivos/documentos-da-casa.zip" download="Documentos da casa.zip">⬇ Baixar os documentos da casa <small>(.zip)</small></a>
+          <a class="btn ghost" href="arquivos/notas-fiscais.zip" download="Notas fiscais.zip">⬇ Baixar as notas fiscais <small>(.zip)</small></a>
+        </div>
+        </div>
+        <p class="depois">O Claude mexe em arquivos de verdade. Comece por uma pasta de teste e peça sempre o plano antes.</p>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex3">← O painel dos gastos</a><a class="next" href="#ex5">A sua skill →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="ex5">
+        <div class="step-meta"><span class="kicker">Exercício 05</span></div>
+        <h2>A sua skill</h2>
+        <p class="lead">Pense em algo que você faz sempre do mesmo jeito. Ensine uma vez, e o Claude repete igual toda vez.</p>
+        <ol class="passos">
+          <li>Escolha a sua tarefa. Ideias: categorizar os gastos nas suas categorias, montar o cardápio da semana, escrever um recado no seu tom, organizar a pasta Downloads.</li>
+          <li>Abra um chat novo, cole o prompt com a sua tarefa e responda as 3 perguntas.</li>
+          <li>Salve a skill e teste em um chat novo.</li>
+        </ol>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
+<pre>Quero criar uma skill para uma tarefa que eu repito sempre: [escreva aqui a sua tarefa].
+
+Me faça 3 perguntas, uma por vez, e espere a minha resposta antes da próxima:
+1. O que eu te entrego para começar? Por exemplo: um arquivo, uma foto, um texto.
+2. Qual é o passo a passo, do jeito que eu faço hoje?
+3. Como deve ser o resultado? Formato, tamanho e tom.
+
+Depois, crie a skill, com um nome curto, e me diga como testar em um chat novo.</pre>
+        </div>
+        <p class="depois">A skill fica em Personalização › Habilidades. Se o resultado não sair do seu jeito, diga o que estava errado e peça para o Claude corrigir a skill.</p>
+        <h3 style="margin-top:1.6rem">Quer continuar o painel dos gastos?</h3>
+        <p>Transforme o painel em skill e teste com a fatura de dezembro. No mesmo chat do painel, cole o prompt 1. Depois, em um chat novo, anexe a fatura de dezembro e o seu painel e cole o prompt 2.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt 1</span><strong>Crie a skill do painel</strong><button class="copy" type="button">Copiar</button></div>
 <pre>Transforme o que fizemos nesta conversa em uma skill chamada painel-de-gastos, para eu usar todo mês.
 
 Quando eu anexar uma fatura nova e o painel do mês anterior, a skill deve:
@@ -339,101 +412,35 @@ Regras: nunca inventar lançamento. Se algo na fatura estiver ilegível, pergunt
 <pre>Use a skill painel-de-gastos.
 Anexei a fatura de dezembro e o meu painel. Atualize o painel e me diga o que mudou.</pre>
         </div>
-        <p class="depois">O painel é o que você criou no exercício 3. Para anexar, baixe o artefato ou use o painel pronto abaixo.</p>
         <div class="btn-row">
           <a class="btn ghost" href="arquivos/painel-de-outubro-e-novembro-pronto.html" download="Painel de outubro e novembro.html">⬇ Baixar o painel de outubro e novembro pronto <small>(.html)</small></a>
           <a class="btn ghost" href="arquivos/painel-de-outubro-a-dezembro-pronto.html" target="_blank" rel="noopener">Ver como fica com os três meses ↗</a>
-        </div>
-        <div class="bloco"><h3>Não conseguiu salvar a skill?</h3><p>Baixe a skill pronta e suba em Personalizar › Habilidades › Criar habilidade › Fazer upload.</p>
-        <div class="btn-row">
-          <a class="btn ghost" href="arquivos/painel-de-gastos.zip" download="painel-de-gastos.zip">⬇ Baixar a skill pronta <small>(.zip)</small></a>
-        </div>
+          <a class="btn ghost" href="arquivos/painel-de-gastos.zip" download="painel-de-gastos.zip">⬇ Baixar a skill do painel pronta <small>(.zip)</small></a>
         </div>
         <footer class="step-foot">
-          <nav class="pn"><a href="#ex3">← O painel dos gastos</a><a class="next" href="#ex5">Fotos e pastas →</a></nav>
-        </footer>
-      </section>
-      <section class="step" id="ex5">
-        <div class="step-meta"><span class="kicker">Exercício 05<span class="tag-pago">plano pago</span></span></div>
-        <h2>Fotos e pastas: o Claude organiza</h2>
-        <p class="lead">Com o Cowork, o Claude trabalha dentro de uma pasta do seu computador. Precisa do plano pago e do aplicativo do Claude instalado.</p>
-        <ol class="passos">
-          <li>Escolha um exemplo abaixo.</li>
-          <li>No aplicativo do Claude para computador, aponte a pasta que ele pode usar.</li>
-          <li>Cole o pedido e confira o plano antes de dar o ok.</li>
-        </ol>
-        <div class="prompt">
-          <div class="prompt-head"><span class="label">A</span><strong>Ache as minhas fotos</strong><button class="copy" type="button">Copiar</button></div>
-<pre>Nesta pasta estão as fotos de uma festa. Anexei também uma foto minha.
-Encontre as fotos em que eu apareço e copie para uma pasta nova chamada "Minhas fotos".
-Antes de copiar, me diga quantas encontrou e me mostre algumas para eu conferir.
-Não apague nem mova as fotos originais.</pre>
-        </div>
-        <div class="prompt">
-          <div class="prompt-head"><span class="label">B</span><strong>Organize as fotos de um evento</strong><button class="copy" type="button">Copiar</button></div>
-<pre>Nesta pasta estão as fotos de um evento, todas misturadas.
-Organize em pastas por momento (por exemplo: chegada, parabéns, brincadeiras, família) e separe as 20 melhores em uma pasta "Favoritas".
-Separe também as repetidas e as tremidas em uma pasta "Rever".
-Antes de mover qualquer coisa, me mostre o plano e espere o meu ok. Não apague nada.</pre>
-        </div>
-        <div class="prompt">
-          <div class="prompt-head"><span class="label">C</span><strong>Organize os documentos da casa</strong><button class="copy" type="button">Copiar</button></div>
-<pre>Nesta pasta há contas, boletos, comprovantes e outros documentos da casa, com nomes confusos.
-
-Organize assim:
-1. Uma pasta para cada assunto: Contas da casa, Escola, Saúde, Carro e Compras e garantias.
-2. Renomeie cada arquivo assim: AAAA-MM - o que é (por exemplo: 2026-10 - Conta de luz).
-3. No fim, faça uma lista do que vence nos próximos 30 dias, com a data e o valor.
-
-Antes de mover qualquer coisa, me mostre o plano em uma tabela e espere o meu ok. Não apague nada.</pre>
-        </div>
-        <div class="prompt">
-          <div class="prompt-head"><span class="label">D</span><strong>Arrume a pasta Downloads</strong><button class="copy" type="button">Copiar</button></div>
-<pre>Esta é a minha pasta Downloads, que está uma bagunça.
-Olhe o que tem aqui e proponha uma organização em poucas pastas, pelo tipo de arquivo e pelo assunto.
-Aponte o que parece repetido e o que tem mais de um ano, para eu decidir se apago.
-Antes de mover qualquer coisa, me mostre o plano e espere o meu ok. Não apague nada.</pre>
-        </div>
-        <div class="bloco"><h3>Não quer usar os seus arquivos?</h3><p>Baixe uma pasta de documentos da casa, todos fictícios, e use o exemplo C.</p>
-        <div class="btn-row">
-          <a class="btn ghost" href="arquivos/documentos-da-casa.zip" download="Documentos da casa.zip">⬇ Baixar os documentos da casa <small>(.zip)</small></a>
-        </div>
-        </div>
-        <p class="depois">O Claude mexe em arquivos de verdade. Comece por uma pasta de teste e peça sempre o plano antes.</p>
-        <footer class="step-foot">
-          <nav class="pn"><a href="#ex4">← A skill do painel</a><a class="next" href="#ex6">A sua assistente →</a></nav>
+          <nav class="pn"><a href="#ex4">← Pastas e arquivos</a><a class="next" href="#ex6">Os seus apps →</a></nav>
         </footer>
       </section>
       <section class="step" id="ex6">
         <div class="step-meta"><span class="kicker">Exercício 06</span></div>
-        <h2>A sua assistente pessoal</h2>
-        <p class="lead">Um Projeto com as suas instruções, o seu e-mail e a sua agenda. Você escolhe as tarefas.</p>
+        <h2>Ligue o Claude aos seus apps</h2>
+        <p class="lead">Com uma conexão, o Claude busca o dado onde ele já está: no e-mail, na agenda, nos arquivos.</p>
         <ol class="passos">
-          <li>Abra um chat novo, cole o prompt 1 e responda curto.</li>
-          <li>Claude › Projetos › Novo projeto. Nome: <strong>Minha assistente</strong>. Cole as instruções que o Claude escreveu.</li>
-          <li>Ligue os conectores do Gmail e do Google Agenda, em Personalizar › Conectores.</li>
-          <li>No Projeto, escolha uma tarefa do cardápio e cole.</li>
+          <li><strong>Explore:</strong> abra Personalização › Conectores e veja os conectores que existem.</li>
+          <li><strong>Conecte:</strong> escolha um app que você usa, como Gmail ou Google Agenda, e entre com a sua conta.</li>
+          <li><strong>Ajuste os acessos:</strong> deixe a leitura liberada. Para escrever ou apagar, só com a sua aprovação.</li>
+          <li><strong>Teste:</strong> abra um chat novo, ligue o conector em + › Conectores e cole um dos pedidos abaixo.</li>
         </ol>
         <div class="prompt">
-          <div class="prompt-head"><span class="label">Prompt 1</span><strong>Crie a sua assistente</strong><button class="copy" type="button">Copiar</button></div>
-<pre>Quero montar um Projeto no Claude que funcione como a minha assistente pessoal: ela lê o meu e-mail e a minha agenda, só para leitura, e me ajuda a organizar a semana.
-
-Me faça 4 perguntas, uma por vez, e espere a minha resposta antes da próxima:
-1. Como é a sua semana? O que se repete (trabalho, escola dos filhos, atividades, compromissos fixos)?
-2. Quais pessoas e assuntos não podem esperar? Por exemplo: a escola, a família, um médico, contas a pagar.
-3. O que costuma se perder no seu e-mail ou na sua agenda?
-4. Como você quer receber as entregas? Curtas ou detalhadas, em lista ou em tabela.
-
-No fim, escreva as instruções do Projeto, prontas para eu colar, com até 1.500 caracteres, neste formato:
-PAPEL: quem é a assistente e para quem trabalha.
-RECURSOS: o meu e-mail e a minha agenda, pelos conectores (só leitura).
-AÇÃO: o que ela prioriza e como decide o que é importante, a partir das minhas respostas.
-TOM: como eu quero receber as entregas.
-O QUE NÃO FAZER: nunca responder, enviar nem apagar e-mail. Nunca criar, mudar nem apagar compromisso. Não inventar o que não está no e-mail ou na agenda.
-
-Se uma resposta minha vier curta, siga em frente.</pre>
+          <div class="prompt-head"><span class="label">A</span><strong>A minha agenda</strong><button class="copy" type="button">Copiar</button></div>
+<pre>O que tenho na agenda esta semana? Organize por dia e me avise se houver dois compromissos no mesmo horário.</pre>
         </div>
-        <h3 style="margin-top:1.6rem">Cardápio de tarefas</h3>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">B</span><strong>Os e-mails de hoje</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Quais e-mails de hoje pedem uma resposta minha? Liste quem mandou, o assunto e o que a pessoa espera de mim. Não responda nem apague nada.</pre>
+        </div>
+        <p class="depois">Tenha o celular por perto: o Google pode pedir a verificação em duas etapas.</p>
+        <h3 style="margin-top:1.6rem">Mais pedidos para testar</h3>
         <div class="prompt">
           <div class="prompt-head"><span class="label">A</span><strong>A minha semana</strong><button class="copy" type="button">Copiar</button></div>
 <pre>Olhe a minha agenda dos próximos 7 dias e os e-mails que recebi nos últimos 7 dias.
@@ -479,9 +486,47 @@ Não responda nem envie nenhum e-mail.</pre>
 Faça um resumo do que importa das últimas 2 semanas: datas e combinados, o que eu preciso fazer, quem ficou de fazer o quê e as perguntas sem resposta.
 Ignore figurinhas, bom-dia e conversa paralela.</pre>
         </div>
-        <p class="depois">Gostou de uma tarefa? Peça: “Transforme isso em uma skill”. No plano pago, dá para agendar para rodar toda semana.</p>
+        <div class="bloco"><h3>Quer ir além? Monte a sua assistente</h3><p>Crie um Projeto com as suas instruções, o seu e-mail e a sua agenda. Cole o prompt em um chat novo, responda as perguntas e use o texto como instruções do Projeto.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt</span><strong>Crie a sua assistente</strong><button class="copy" type="button">Copiar</button></div>
+<pre>Quero montar um Projeto no Claude que funcione como a minha assistente pessoal: ela lê o meu e-mail e a minha agenda, só para leitura, e me ajuda a organizar a semana.
+
+Me faça 4 perguntas, uma por vez, e espere a minha resposta antes da próxima:
+1. Como é a sua semana? O que se repete (trabalho, escola dos filhos, atividades, compromissos fixos)?
+2. Quais pessoas e assuntos não podem esperar? Por exemplo: a escola, a família, um médico, contas a pagar.
+3. O que costuma se perder no seu e-mail ou na sua agenda?
+4. Como você quer receber as entregas? Curtas ou detalhadas, em lista ou em tabela.
+
+No fim, escreva as instruções do Projeto, prontas para eu colar, com até 1.500 caracteres, neste formato:
+PAPEL: quem é a assistente e para quem trabalha.
+RECURSOS: o meu e-mail e a minha agenda, pelos conectores (só leitura).
+AÇÃO: o que ela prioriza e como decide o que é importante, a partir das minhas respostas.
+TOM: como eu quero receber as entregas.
+O QUE NÃO FAZER: nunca responder, enviar nem apagar e-mail. Nunca criar, mudar nem apagar compromisso. Não inventar o que não está no e-mail ou na agenda.
+
+Se uma resposta minha vier curta, siga em frente.</pre>
+        </div>
+        </div>
         <footer class="step-foot">
-          <nav class="pn"><a href="#ex5">← Fotos e pastas</a><a class="next" href="#casa">Para casa: Instagram →</a></nav>
+          <nav class="pn"><a href="#ex5">← A sua skill</a><a class="next" href="#ex7">Tarefa agendada →</a></nav>
+        </footer>
+      </section>
+      <section class="step" id="ex7">
+        <div class="step-meta"><span class="kicker">Exercício 07<span class="tag-pago">plano pago</span></span></div>
+        <h2>Agende uma tarefa para rodar sozinha</h2>
+        <p class="lead">Escolha um tema que você acompanha. Todo dia de manhã, o Claude busca as notícias e manda o resumo para o seu e-mail. Precisa do plano pago, do aplicativo do Claude e do Gmail conectado.</p>
+        <ol class="passos">
+          <li>No aplicativo do Claude, abra o Cowork e cole o pedido, com o seu tema.</li>
+          <li>Confira o agendamento: o horário e o que a tarefa faz.</li>
+          <li>Clique em Executar agora para testar e veja o e-mail chegar.</li>
+        </ol>
+        <div class="prompt">
+          <div class="prompt-head"><span class="label">Prompt</span><button class="copy" type="button">Copiar</button></div>
+<pre>Agende esta tarefa para todo dia às 7h: busque as 5 notícias mais importantes do dia sobre [o seu tema], resuma cada uma em 2 linhas, com o link, e me mande por e-mail.</pre>
+        </div>
+        <p class="depois">A tarefa só roda com o computador ligado e o Claude aberto. Se o Claude não conseguir enviar o e-mail, peça para ele deixar o resumo no chat.</p>
+        <footer class="step-foot">
+          <nav class="pn"><a href="#ex6">← Os seus apps</a><a class="next" href="#casa">Para casa: Instagram →</a></nav>
         </footer>
       </section>
       <section class="step" id="casa">
@@ -491,7 +536,7 @@ Ignore figurinhas, bom-dia e conversa paralela.</pre>
         <ol class="passos">
           <li>Você precisa de uma conta do Instagram profissional ou de criador. Conta pessoal não funciona.</li>
           <li>Crie uma conta gratuita em composio.dev.</li>
-          <li>No Claude: Personalizar › Conectores › + › Personalizado. Cole o endereço <strong>https://connect.composio.dev/mcp</strong>.</li>
+          <li>No Claude: Personalização › Conectores › + › Personalizado. Cole o endereço <strong>https://connect.composio.dev/mcp</strong>.</li>
           <li>Autorize a Composio no navegador. Depois peça ao Claude: “Conecte o meu Instagram” e autorize de novo.</li>
           <li>Em cada conversa, ligue o conector em + › Conectores.</li>
         </ol>
@@ -500,7 +545,7 @@ Ignore figurinhas, bom-dia e conversa paralela.</pre>
         </div>
         <p class="depois">A Composio não é da Anthropic: ao conectar, você dá a outra empresa acesso à sua conta. No plano gratuito do Claude, ela ocupa o único conector personalizado.</p>
         <footer class="step-foot">
-          <nav class="pn"><a href="#ex6">← A sua assistente</a></nav>
+          <nav class="pn"><a href="#ex7">← Tarefa agendada</a></nav>
         </footer>
       </section>
 
